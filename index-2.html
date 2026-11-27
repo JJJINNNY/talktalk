@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="sky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eaf5fd">
+<title>말문 트이기 · 여행·일상 영어 회화</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  html[data-theme="sky"]{
+    --bg:#e9f5fd; --bg2:#f8fcff; --surface:#ffffff;
+    --ink:#243140; --ink2:#5b7387; --ink3:#93a8ba;
+    --line:#dbeaf6; --line2:#eaf4fb;
+    --accent:#5cb0de; --accent-ink:#1d6b98; --accent-soft:#e0f1fb; --accent-softer:#f1f9fe;
+    --me:#d6edfa; --me-ink:#185a7e;
+    --ok:#41b795; --ok-soft:#e5f8f1;
+    --no:#e08a74; --no-soft:#fdeee9;
+    --pinkish:#f6a8c6;
+    --shadow:0 10px 28px rgba(88,152,196,.15);
+    --shadow-sm:0 4px 14px rgba(88,152,196,.10);
+    --topbar:rgba(248,252,255,.86);
+    --tabbar:rgba(255,255,255,.92);
+    --glow1:rgba(178,224,250,.85); --glow2:rgba(255,255,255,.95);
+  }
+  html[data-theme="pink"]{
+    --bg:#fdeef5; --bg2:#fffafc; --surface:#ffffff;
+    --ink:#3a2731; --ink2:#86677a; --ink3:#b295a6;
+    --line:#f8dbe9; --line2:#fdeef5;
+    --accent:#e885b4; --accent-ink:#a53f75; --accent-soft:#fbe0ed; --accent-softer:#fff3f9;
+    --me:#fbd8e8; --me-ink:#953c6b;
+    --ok:#3fb694; --ok-soft:#e6f8f1;
+    --no:#e08a74; --no-soft:#fdeee9;
+    --pinkish:#f6a8c6;
+    --shadow:0 10px 28px rgba(220,130,175,.16);
+    --shadow-sm:0 4px 14px rgba(220,130,175,.12);
+    --topbar:rgba(255,250,252,.88);
+    --tabbar:rgba(255,255,255,.93);
+    --glow1:rgba(255,214,232,.85); --glow2:rgba(214,238,255,.7);
+  }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body.in-dlg{overflow:hidden}
+  button{font-family:inherit;cursor:pointer}
+  [hidden]{display:none!important}
+  #app{
+    position:relative; max-width:440px; margin:0 auto; min-height:100vh; height:100vh;
+    min-height:100dvh; height:100dvh;
+    display:flex; flex-direction:column; overflow:hidden;
+    background:
+      radial-gradient(120% 55% at 6% -8%, var(--glow1), transparent 62%),
+      radial-gradient(95% 45% at 104% -2%, var(--glow2), transparent 60%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--surface) 42%, var(--bg2) 100%);
+  }
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:relative; z-index:20; display:flex; align-items:center; justify-content:space-between;
+    gap:10px; padding:calc(12px + env(safe-area-inset-top)) 16px 10px;
+    background:var(--topbar); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(220,236,246,.5);
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; font-size:17px; letter-spacing:-.03em}
+  .brand-badge{
+    width:34px; height:34px; border-radius:12px; display:grid; place-items:center; font-size:17px;
+    background:linear-gradient(140deg,#fff,var(--accent-soft)); border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+  }
+  .brand small{display:block; font-size:10px; font-weight:600; color:var(--ink3); letter-spacing:.02em; margin-top:1px}
+  .top-actions{display:flex; gap:8px; align-items:center}
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--surface);
+    display:grid; place-items:center; font-size:16px; box-shadow:var(--shadow-sm); color:var(--ink2);
+    transition:transform .15s ease, background .2s;
+  }
+  .icon-btn:active{transform:scale(.93)}
+  .icon-btn.ghost{background:transparent; box-shadow:none; border-color:transparent; width:34px; height:34px; font-size:20px}
+  /* ---------- main / views ---------- */
+  main{flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 16px calc(84px + env(safe-area-inset-bottom)); position:relative}
+  .view{display:none; animation:fade .28s ease both}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  /* ---------- primitives ---------- */
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow)}
+  .pill{
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.09em; color:var(--accent-ink);
+    background:var(--accent-soft); border-radius:999px; padding:4px 9px; text-transform:uppercase;
+  }
+  .muted{color:var(--ink3); font-size:12px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%;
+    border:none; border-radius:15px; padding:14px 18px; font-size:15.5px; font-weight:800; letter-spacing:-.02em;
+    background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 78%, #ffffff));
+    color:#fff; box-shadow:0 8px 20px -6px color-mix(in srgb,var(--accent) 60%, transparent);
+    transition:transform .14s ease, filter .2s;
+  }
+  html[data-theme="pink"] .btn{background:linear-gradient(135deg,#ef9dc4,#e885b4)}
+  html[data-theme="sky"] .btn{background:linear-gradient(135deg,#63b5e2,#4aa4d6)}
+  .btn:active{transform:scale(.975); filter:brightness(.97)}
+  .btn.soft{background:var(--accent-soft); color:var(--accent-ink); box-shadow:none}
+  .btn.ghost{background:var(--surface); color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow-sm); font-weight:700}
+  .btn.sm{padding:10px 14px; font-size:13.5px; border-radius:12px; width:auto}
+  .sec-title{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:22px 4px 10px; font-size:12px; color:var(--ink3); font-weight:800; letter-spacing:.05em;
+  }
+  .sec-title .link{color:var(--accent-ink); font-weight:700; letter-spacing:0; cursor:pointer; background:none; border:none; font-size:12px; padding:2px 0}
+  .tag{
+    display:inline-block; font-size:10.5px; font-weight:700; color:var(--ink2); background:var(--bg);
+    border:1px solid var(--line); border-radius:999px; padding:3px 8px; letter-spacing:-.01em;
+  }
+  .tag.done{color:var(--ok); border-color:#bfe9da; background:var(--ok-soft)}
+  .tag.lv{color:var(--accent-ink); border-color:var(--accent-soft); background:var(--accent-softer)}
+  /* ---------- home ---------- */
+  .hero{padding:20px 18px 18px; position:relative; overflow:hidden; background:linear-gradient(160deg,var(--accent-softer) 0%,var(--surface) 62%)}
+  .hero:after{
+    content:""; position:absolute; width:150px; height:150px; right:-46px; top:-52px; border-radius:50%;
+    background:radial-gradient(circle,color-mix(in srgb,var(--accent) 26%,transparent),transparent 70%);
+  }
+  .hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative}
+  .hero h1{font-size:22px; line-height:1.36; letter-spacing:-.045em; margin:12px 0 7px; font-weight:850}
+  .hero h1 .hl{
+    background:linear-gradient(180deg,transparent 58%,color-mix(in srgb,var(--accent) 30%,transparent) 58%);
+    padding:0 2px;
+  }
+  .hero p{margin:0; font-size:13px; line-height:1.62; color:var(--ink2)}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; position:relative}
+  .stat{background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:15px; padding:10px 6px; text-align:center}
+  .stat b{display:block; font-size:19px; font-weight:850; color:var(--accent-ink); letter-spacing:-.03em; line-height:1.2}
+  .stat b em{font-style:normal; font-size:11px; color:var(--ink3); font-weight:700}
+  .stat span{font-size:10.5px; color:var(--ink3); font-weight:650}
+  .today{display:flex; gap:13px; align-items:center; padding:14px; margin-bottom:10px}
+  .today .big{
+    width:62px; height:62px; flex:0 0 auto; border-radius:19px; display:grid; place-items:center; font-size:32px;
+    background:linear-gradient(150deg,#fff,var(--accent-softer)); border:1px solid var(--line); box-shadow:var(--shadow-sm);
+  }
+  .today-body{min-width:0; flex:1}
+  .today .tt{font-size:16px; font-weight:800; letter-spacing:-.03em; margin-bottom:3px}
+  .today .ts{font-size:12px; color:var(--ink2); line-height:1.45; margin-bottom:7px}
+  .tmeta{display:flex; gap:5px; flex-wrap:wrap}
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+  .tile{
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:13px 8px 12px;
+    display:flex; flex-direction:column; align-items:center; gap:3px; box-shadow:var(--shadow-sm);
+    transition:transform .14s ease;
+  }
+  .tile:active{transform:scale(.96)}
+  .tile .ti{font-size:22px; line-height:1.2}
+  .tile b{font-size:12.5px; font-weight:800; letter-spacing:-.03em; color:var(--ink)}
+  .tile span{font-size:10.5px; color:var(--ink3); font-weight:650}
+  .pad{padding:6px 15px 14px}
+  .row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0;
+    border-bottom:1px solid var(--line2);
+  }
+  .row:last-of-type{border-bottom:none}
+  .row .rlabel b{display:block; font-size:13.5px; font-weight:750; letter-spacing:-.02em}
+  .row .rlabel span{display:block; font-size:11px; color:var(--ink3); margin-top:2px}
+  .seg{display:inline-flex; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:3px; gap:2px}
+  .seg button{
+    border:none; background:none; padding:6px 10px; border-radius:9px; font-size:12px; font-weight:750;
+    color:var(--ink3); white-space:nowrap; transition:background .18s,color .18s;
+  }
+  .seg button.on{background:var(--surface); color:var(--accent-ink); box-shadow:var(--shadow-sm)}
+  .switch{
+    width:46px; height:27px; border-radius:999px; border:1px solid var(--line); background:var(--bg);
+    position:relative; flex:0 0 auto; transition:background .2s;
+  }
+  .switch:after{
+    content:""; position:absolute; top:2px; left:2px; width:21px; height:21px; border-radius:50%;
+    background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.16); transition:transform .2s;
+  }
+  .switch.on{background:var(--accent); border-color:var(--accent)}
+  .switch.on:after{transform:translateX(19px)}
+  .note{font-size:11px; color:var(--ink3); line-height:1.6; margin:12px 2px 0}
+  .data-btns{display:flex; gap:7px; flex-wrap:wrap; margin-top:10px}
+  /* ---------- page head ---------- */
+  .page-head{padding:6px 2px 4px}
+  .page-head h2{font-size:22px; letter-spacing:-.045em; margin:9px 0 5px; font-weight:850}
+  .page-head p{margin:0; font-size:12.5px; line-height:1.65; color:var(--ink2)}
+  /* ---------- scenario list ---------- */
+  .sc{
+    display:flex; align-items:center; gap:12px; padding:13px 14px; margin-bottom:10px; cursor:pointer;
+    transition:transform .14s ease; text-align:left; width:100%;
+  }
+  .sc:active{transform:scale(.985)}
+  .sc .emo{
+    width:50px; height:50px; flex:0 0 auto; border-radius:16px; display:grid; place-items:center; font-size:25px;
+    background:linear-gradient(150deg,#fff,var(--accent-softer)); border:1px solid var(--line);
+  }
+  .sc-body{flex:1; min-width:0}
+  .sc-body b{display:block; font-size:15px; font-weight:800; letter-spacing:-.03em}
+  .sc-body .s-sub{display:block; font-size:11.5px; color:var(--ink2); margin-top:2px; line-height:1.4;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .sc-body .tmeta{margin-top:6px; display:flex; gap:5px; flex-wrap:wrap}
+  .sc .go{color:var(--ink3); font-size:17px; flex:0 0 auto}
+  /* ---------- dialogue ---------- */
+  .dlg{
+    position:fixed; inset:0; margin:0 auto; max-width:440px; z-index:40; display:flex; flex-direction:column;
+    background:var(--bg2); color:var(--ink);
+  }
+  .dlg:before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 40% at 110% 0%,var(--glow2),transparent 60%);
+  }
+  .dlg-top{
+    position:relative; display:flex; align-items:center; gap:10px; padding:calc(12px + env(safe-area-inset-top)) 12px 8px;
+    background:var(--topbar); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); z-index:2;
+  }
+  .dlg-title{flex:1; min-width:0; text-align:center}
+  .dlg-title b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.03em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .dlg-title span{display:block; font-size:10.5px; color:var(--ink3); font-weight:650; margin-top:1px}
+  .speed-btn{
+    border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 10px;
+    font-size:11.5px; font-weight:800; color:var(--accent-ink); box-shadow:var(--shadow-sm); min-width:52px;
+  }
+  .dots{display:flex; gap:5px; justify-content:center; padding:8px 16px 4px; position:relative; z-index:2}
+  .dot{width:26px; height:4px; border-radius:99px; background:var(--line); transition:background .3s}
+  .dot.done{background:var(--accent)}
+  .dot.now{background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent)}
+  .chat{
+    position:relative; z-index:1; flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:10px 16px 18px; display:flex; flex-direction:column; gap:12px;
+  }
+  .chat .msg:first-child{margin-top:auto}
+  .msg{display:flex; gap:8px; align-items:flex-end; animation:pop .26s cubic-bezier(.2,.9,.3,1.2) both}
+  .msg.me{flex-direction:row-reverse}
+  @keyframes pop{from{opacity:0; transform:translateY(8px) scale(.98)} to{opacity:1; transform:none}}
+  .avatar{
+    width:30px; height:30px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; font-size:15px;
+    background:var(--accent-soft); border:1px solid var(--line);
+  }
+  .bubble{
+    max-width:78%; background:var(--surface); border:1px solid var(--line);
+    border-radius:17px 17px 17px 5px; padding:10px 12px 9px; box-shadow:var(--shadow-sm);
+  }
+  .msg.me .bubble{background:var(--me); border-color:transparent; border-radius:17px 17px 5px 17px; color:var(--me-ink)}
+  .b-en{font-size:16px; line-height:1.46; font-weight:650; letter-spacing:-.015em; overflow-wrap:anywhere}
+  .msg.me .b-en{font-weight:700}
+  .b-ko{font-size:12.5px; line-height:1.55; color:var(--ink2); margin-top:5px; overflow-wrap:anywhere}
+  .msg.me .b-ko{color:var(--me-ink); opacity:.78}
+  .b-tip{
+    font-size:11.5px; line-height:1.5; color:var(--accent-ink); background:var(--accent-softer);
+    border-radius:10px; padding:6px 9px; margin-top:7px;
+  }
+  .b-tools{display:flex; gap:6px; margin-top:7px; flex-wrap:wrap}
+  .mini{
+    border:1px solid var(--line); background:rgba(255,255,255,.7); border-radius:999px; padding:4px 9px;
+    font-size:11px; font-weight:700; color:var(--ink2); display:inline-flex; align-items:center; gap:4px;
+  }
+  .mini.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
+  .mini:active{transform:scale(.95)}
+  .npc-name{font-size:10px; font-weight:800; color:var(--ink3); letter-spacing:.04em; margin-bottom:4px}
+  /* ---------- my turn panel ---------- */
+  .myturn{
+    position:relative; z-index:2; background:var(--surface); border-top:1px solid var(--line);
+    border-radius:24px 24px 0 0; box-shadow:0 -12px 34px rgba(90,150,195,.14);
+    padding:14px 16px calc(16px + env(safe-area-inset-bottom)); max-height:64vh; overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mt-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px}
+  .mt-head b{font-size:13px; font-weight:850; letter-spacing:-.02em; display:flex; align-items:center; gap:6px}
+  .mt-head .hint{font-size:11px; color:var(--ink3); font-weight:650}
+  .prompt{
+    font-size:12.5px; line-height:1.55; color:var(--ink2); background:var(--accent-softer);
+    border:1px solid var(--line2); border-radius:13px; padding:9px 11px; margin-bottom:10px;
+  }
+  .prompt b{color:var(--accent-ink); font-weight:800}
+  .opt{
+    display:block; width:100%; text-align:left; border:1.5px solid var(--line); background:var(--surface);
+    border-radius:14px; padding:11px 13px; font-size:14.5px; font-weight:650; color:var(--ink);
+    margin-bottom:7px; line-height:1.4; letter-spacing:-.01em; transition:border-color .18s, background .18s;
+    overflow-wrap:anywhere;
+  }
+  .opt:active{transform:scale(.99)}
+  .opt.wrong{border-color:#efb7a6; background:var(--no-soft); animation:shake .32s}
+  .opt.correct{border-color:var(--ok); background:var(--ok-soft)}
+  .opt-note{font-size:11.5px; line-height:1.5; color:var(--no); margin:-2px 2px 9px; font-weight:650}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .slots{
+    min-height:56px; border:1.5px dashed var(--line); border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    border-radius:14px; padding:8px; display:flex; flex-wrap:wrap; gap:6px; margin-bottom:9px;
+    background:var(--accent-softer); align-content:flex-start;
+  }
+  .slots.bad{border-color:#efb7a6; background:var(--no-soft)}
+  .slots .ph{font-size:11.5px; color:var(--ink3); padding:4px 5px; font-weight:650}
+  .pool{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+  .tok{
+    border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:7px 11px;
+    font-size:14px; font-weight:650; color:var(--ink); box-shadow:0 2px 6px rgba(90,150,195,.08);
+    transition:transform .12s ease;
+  }
+  .tok:active{transform:scale(.94)}
+  .tok.in-slot{background:var(--accent-soft); border-color:var(--accent); border-color:color-mix(in srgb,var(--accent) 50%,var(--line)); color:var(--accent-ink)}
+  .build-tools{display:flex; gap:7px; align-items:center; margin-bottom:10px}
+  .linkbtn{background:none; border:none; color:var(--ink3); font-size:11.5px; font-weight:750; text-decoration:underline; padding:4px 2px}
+  .microw{display:flex; gap:7px; align-items:center; margin-top:2px}
+  .micbtn{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px; border:1.5px solid var(--line);
+    background:var(--surface); border-radius:15px; padding:12px; font-size:14px; font-weight:800; color:var(--accent-ink);
+    letter-spacing:-.02em; transition:background .2s, border-color .2s;
+  }
+  .micbtn.listening{background:var(--accent-soft); border-color:var(--accent); animation:pulse 1.3s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent)}50%{box-shadow:0 0 0 9px transparent}}
+  .timerbtn{
+    flex:0 0 auto; border:1px solid var(--line); background:var(--bg); border-radius:15px; padding:12px 12px;
+    font-size:12px; font-weight:750; color:var(--ink2); line-height:1.25;
+  }
+  .mic-note{font-size:11px; color:var(--ink3); margin-top:7px; line-height:1.5}
+  .mic-result{
+    font-size:12.5px; line-height:1.55; border-radius:12px; padding:9px 11px; margin-top:9px;
+    background:var(--bg); border:1px solid var(--line);
+  }
+  .mic-result b{color:var(--accent-ink)}
+  .mic-result.ok{background:var(--ok-soft); border-color:#bfe9da}
+  .mic-result.bad{background:var(--no-soft); border-color:#f2c8bb}
+  .timer-big{
+    text-align:center; padding:14px 0 6px;
+  }
+  .timer-big .num{font-size:44px; font-weight:900; letter-spacing:-.05em; color:var(--accent-ink); line-height:1.05}
+  .timer-big .lbl{font-size:12px; color:var(--ink2); font-weight:700; margin-top:4px}
+  .feedback{
+    background:var(--ok-soft); border:1px solid #c4ebdc; border-radius:18px; padding:13px 14px 12px;
+    animation:fade .25s ease both;
+  }
+  .fb-title{font-size:12px; font-weight:850; color:#2f8f74; display:flex; align-items:center; gap:6px; margin-bottom:8px}
+  .fb-en{font-size:17px; font-weight:800; line-height:1.4; letter-spacing:-.02em; display:flex; gap:8px; align-items:flex-start; color:var(--ink)}
+  .fb-en span{flex:1; overflow-wrap:anywhere}
+  .fb-ko{font-size:12.5px; color:var(--ink2); margin-top:5px; line-height:1.5}
+  .fb-tip{font-size:11.5px; line-height:1.5; color:var(--accent-ink); background:rgba(255,255,255,.75); border-radius:10px; padding:7px 9px; margin-top:8px}
+  .fb-actions{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+  .fb-actions .mini{background:#fff}
+  .feedback .btn{margin-top:11px}
+  .done-card{text-align:center; padding:8px 2px 4px}
+  .done-card .big{font-size:46px; line-height:1.1}
+  .done-card h3{font-size:20px; letter-spacing:-.04em; margin:8px 0 4px}
+  .done-card p{font-size:12.5px; color:var(--ink2); margin:0 0 12px; line-height:1.6}
+  .done-stats{display:flex; gap:8px; margin:12px 0}
+  .done-stats div{flex:1; background:var(--accent-softer); border:1px solid var(--line2); border-radius:14px; padding:10px 6px}
+  .done-stats b{display:block; font-size:18px; color:var(--accent-ink); font-weight:850; letter-spacing:-.03em}
+  .done-stats span{font-size:10.5px; color:var(--ink3); font-weight:650}
+  /* ---------- patterns ---------- */
+  .pat{padding:15px 15px 13px; margin-bottom:11px}
+  .pat .p{font-size:19px; font-weight:850; letter-spacing:-.035em; color:var(--accent-ink); line-height:1.3; overflow-wrap:anywhere}
+  .pat .p .tilde{color:var(--pinkish)}
+  .pat .ko{font-size:12.5px; color:var(--ink2); margin-top:3px; font-weight:650}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
+  .chip{
+    border:1px solid var(--line); background:var(--bg2); border-radius:999px; padding:6px 11px;
+    font-size:12.5px; font-weight:650; color:var(--ink2); transition:background .18s,border-color .18s;
+  }
+  .chip.on{background:var(--accent-soft); border-color:var(--accent); border-color:color-mix(in srgb,var(--accent) 55%,var(--line)); color:var(--accent-ink); font-weight:800}
+  .chip:active{transform:scale(.96)}
+  .sent{
+    margin-top:10px; padding:11px 12px; border-radius:14px; background:var(--accent-softer);
+    border:1px solid var(--line2); display:flex; align-items:center; gap:9px;
+  }
+  .sent .s-en{flex:1; font-size:15px; font-weight:750; letter-spacing:-.02em; line-height:1.4; overflow-wrap:anywhere}
+  .sent .s-ko{display:block; font-size:11.5px; font-weight:650; color:var(--ink2); margin-top:3px}
+  .pat-tip{font-size:11.5px; color:var(--ink3); line-height:1.5; margin-top:8px}
+  .pat-actions{display:flex; gap:6px; margin-top:9px; flex-wrap:wrap}
+  /* ---------- linking ---------- */
+  .intro{padding:14px 15px; margin-bottom:12px; background:linear-gradient(150deg,var(--accent-softer),var(--surface) 70%)}
+  .intro b{font-size:13.5px; font-weight:800; letter-spacing:-.02em; display:block; margin-bottom:5px}
+  .intro p{margin:0; font-size:12px; line-height:1.62; color:var(--ink2)}
+  .lk{padding:14px; margin-bottom:10px}
+  .lk-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .lk .written{font-size:16px; font-weight:750; letter-spacing:-.02em; color:var(--ink)}
+  .lk .arrow{color:var(--ink3); font-size:13px}
+  .lk .spoken{font-size:16px; font-weight:850; color:var(--accent-ink); letter-spacing:-.02em}
+  .lk .ko{font-size:11.5px; color:var(--ink3); font-weight:650; margin-top:2px; width:100%}
+  .lk-ex{margin-top:9px; font-size:13.5px; line-height:1.55; font-weight:650; color:var(--ink); background:var(--bg); border-radius:12px; padding:9px 11px; overflow-wrap:anywhere}
+  .lk-ex small{display:block; font-size:11px; color:var(--ink3); font-weight:650; margin-top:3px}
+  .lk-tip{font-size:11.5px; line-height:1.5; color:var(--accent-ink); margin-top:8px}
+  .play-row{display:flex; gap:7px; margin-top:10px}
+  .play-row button{
+    flex:1; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:9px 8px;
+    font-size:12px; font-weight:800; color:var(--accent-ink); display:flex; align-items:center; justify-content:center; gap:5px;
+  }
+  .play-row button.slow{background:var(--accent-softer)}
+  .play-row button:active{transform:scale(.97)}
+  /* ---------- review ---------- */
+  .rev-wrap{padding:16px 15px 15px}
+  .rev-meta{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px}
+  .rev-meta .left{font-size:11.5px; font-weight:750; color:var(--ink3)}
+  .flash{
+    border-radius:20px; background:linear-gradient(160deg,var(--accent-softer),var(--surface) 65%);
+    border:1px solid var(--line); padding:26px 18px 20px; text-align:center; min-height:176px;
+    display:flex; flex-direction:column; justify-content:center; gap:10px; box-shadow:var(--shadow-sm);
+    position:relative;
+  }
+  .flash .src{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--accent-ink); text-transform:uppercase}
+  .flash .icon-btn{position:absolute; top:10px; right:12px; width:34px; height:34px; font-size:14px}
+  .flash .en{font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.4; overflow-wrap:anywhere}
+  .flash .ko{font-size:14px; color:var(--ink2); line-height:1.5; font-weight:650; overflow-wrap:anywhere}
+  .flash .hide-ko{color:var(--ink3); font-size:12px; font-weight:700; background:var(--surface); border:1px dashed var(--line); border-radius:12px; padding:10px; }
+  .rev-btns{display:flex; gap:8px; margin-top:12px}
+  .rev-btns button{flex:1; border-radius:14px; padding:13px 8px; font-size:13.5px; font-weight:800; border:1px solid var(--line); background:var(--surface); color:var(--ink2)}
+  .rev-btns button.good{background:var(--ok-soft); border-color:#bfe9da; color:#2b8a6e}
+  .rev-btns button.again{background:var(--no-soft); border-color:#f2c8bb; color:#b06a52}
+  .rev-empty{text-align:center; padding:26px 12px}
+  .rev-empty .big{font-size:40px}
+  .rev-empty h3{font-size:17px; margin:10px 0 6px; letter-spacing:-.03em}
+  .rev-empty p{font-size:12.5px; color:var(--ink2); line-height:1.6; margin:0 0 14px}
+  .saved-list{margin-top:14px}
+  .saved-item{display:flex; align-items:center; gap:9px; padding:9px 2px; border-bottom:1px solid var(--line2)}
+  .saved-item .txt{flex:1; min-width:0}
+  .saved-item .txt b{display:block; font-size:12.5px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .saved-item .txt span{font-size:11px; color:var(--ink3)}
+  .lvl{display:flex; gap:2px; flex:0 0 auto}
+  .lvl i{width:5px; height:5px; border-radius:50%; background:var(--line); display:block}
+  .lvl i.on{background:var(--accent)}
+  .del{border:none; background:none; color:var(--ink3); font-size:15px; padding:2px 4px}
+  /* ---------- tab bar ---------- */
+  .tabbar{
+    position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:440px; z-index:30;
+    display:flex; height:calc(62px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom);
+    background:var(--tabbar); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border-top:1px solid var(--line);
+  }
+  .tab{
+    flex:1; border:none; background:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:2px; font-size:10.5px; font-weight:750; color:var(--ink3); letter-spacing:-.01em; position:relative;
+  }
+  .tab .ti{font-size:19px; line-height:1; filter:grayscale(1) opacity(.55); transition:filter .2s, transform .2s}
+  .tab.on{color:var(--accent-ink)}
+  .tab.on .ti{filter:none; transform:translateY(-1px)}
+  .tab .badge{
+    position:absolute; top:7px; right:calc(50% - 19px); min-width:15px; height:15px; border-radius:99px;
+    background:var(--accent); color:#fff; font-size:9px; font-weight:800; display:grid; place-items:center; padding:0 4px;
+  }
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translate(-50%,14px);
+    background:rgba(36,49,64,.94); color:#fff; font-size:12.5px; font-weight:650; padding:10px 15px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; z-index:90; max-width:320px; text-align:center;
+    line-height:1.4; box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+  body.in-dlg .toast{bottom:auto; top:calc(62px + env(safe-area-inset-top)); transform:translate(-50%,-10px)}
+  body.in-dlg .toast.on{transform:translate(-50%,0)}
+  /* ---------- misc ---------- */
+  .divider{height:1px; background:var(--line2); margin:12px 0}
+  .stack{display:flex; flex-direction:column; gap:8px}
+  .row-btns{display:flex; gap:8px}
+  .row-btns .btn{flex:1}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">🗣️</span>
+      <div>말문 트이기<small>여행·일상 영어 회화</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="테마 바꾸기">🌤️</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" id="view-home"></section>
+    <section class="view" id="view-scenarios"></section>
+    <section class="view" id="view-patterns"></section>
+    <section class="view" id="view-linking"></section>
+    <section class="view" id="view-review"></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="tab" data-nav="home" data-act="nav"><span class="ti">🏠</span>홈</button>
+    <button class="tab" data-nav="scenarios" data-act="nav"><span class="ti">🎭</span>롤플레이</button>
+    <button class="tab" data-nav="patterns" data-act="nav"><span class="ti">🧩</span>패턴</button>
+    <button class="tab" data-nav="linking" data-act="nav"><span class="ti">🎧</span>연음</button>
+    <button class="tab" data-nav="review" data-act="nav"><span class="ti">🔁</span>복습</button>
+  </nav>
+
+  <section class="dlg" id="view-dialogue" hidden></section>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="restoreInput" accept="application/json,.json" hidden>
+<script>
+/* ============================================================
+   데이터: 롤플레이 시나리오 / 만능 패턴 / 연음
+   ============================================================ */
+const SCENARIOS = [
+  {
+    id: "cafe", emoji: "☕", title: "카페 주문하기", lvl: "왕초보",
+    sub: "아이스 라떼 한 잔, 자연스럽게 주문하기",
+    turns: [
+      { npc: { en: "Hi there! What can I get started for you today?", ko: "안녕하세요! 뭐 준비해 드릴까요?", tip: "카페에서 '뭐 드릴까요?'는 What can I get you? 로 물어요. What can I가 '와캐나이'처럼 붙어 들려요." },
+        me: { ko: "큰 아이스 라떼 한 잔을 주문해 보세요.", en: "Can I get a large iced latte, please?", tip: "Can I get ~? 은 주문할 때 가장 많이 쓰는 패턴이에요. get과 a가 붙어 '캐나이 게러'처럼 들려요.",
+          c: [["Can I get a large iced latte, please?", "큰 아이스 라떼 한 잔 주세요", 1],
+              ["I want a large iced latte.", "큰 아이스 라떼 원해요", 0, "I want ~는 어린아이 말투처럼 들려요. 공손한 주문은 Can I get ~? 이에요."],
+              ["Give me a large iced latte.", "큰 아이스 라떼 주세요", 0, "Give me ~는 명령처럼 들려요. Can I get ~?, please? 로 바꿔 보세요."]],
+          d: ["Do", "want", "the"] } },
+      { npc: { en: "Sure! Would you like that with regular milk or oat milk?", ko: "네! 일반 우유로 드릴까요, 오트 우유로 드릴까요?", tip: "Would you like ~? 는 '~로 드릴까요?'라는 공손한 선택 질문이에요." },
+        me: { ko: "오트 우유로 해달라고 하고, 덜 달게 해달라고 부탁해 보세요.", en: "Oat milk, please. Could you make it less sweet?", tip: "부탁은 Could you ~? 로 시작하면 부드러워요. less sweet = 덜 달게.",
+          c: [["Oat milk, please. Could you make it less sweet?", "오트 우유로 해주시고, 덜 달게 해주세요", 1],
+              ["Oat milk, please. Make it less sweet.", "오트 우유, 덜 달게 해요", 0, "Make it ~는 명령처럼 들려요. Could you make it ~? 이 공손해요."],
+              ["Yes, oat milk. No sugar, no sweet.", "네, 오트 우유. 설탕 없고 안 달게요", 0, "'no sweet'는 어색해요. 덜 달게는 less sweet, 설탕 빼기는 no sugar예요."]],
+          d: ["could", "make", "less"] } },
+      { npc: { en: "Got it — less sweet. For here or to go?", ko: "네, 덜 달게요. 매장에서 드실 건가요, 포장인가요?", tip: "미국 카페에서는 매장 for here, 포장 to go 라고 해요. '퍼히어 / 투고우'로 붙어 들려요." },
+        me: { ko: "포장이라고 말해 보세요.", en: "To go, please.", tip: "짧게 To go, please. 만으로 충분해요.",
+          c: [["To go, please.", "포장이요", 1],
+              ["Yes, I go.", "네, 갑니다", 0, "'I go'는 '내가 간다'예요. 포장은 to go 예요."],
+              ["For here, please.", "매장에서 먹을게요", 0, "이건 매장에서 먹겠다는 뜻이에요. 포장은 To go, please."]],
+          d: ["For", "here", "go"] } },
+      { npc: { en: "All right. Your total is six fifty.", ko: "네. 총 6달러 50센트예요.", tip: "six fifty = 6.50달러. 가격은 소수점을 읽지 않고 '식스 피프티'처럼 두 숫자로 읽어요." },
+        me: { ko: "카드로 계산해도 되는지 물어보세요.", en: "Here you go. Can I pay by card?", tip: "Can I pay by card? 는 '카드로 계산할 수 있나요?'라는 뜻이에요.",
+          c: [["Here you go. Can I pay by card?", "여기요. 카드로 계산할 수 있나요?", 1],
+              ["Here you go. Can I pay by cash?", "여기요. 현금으로 낼 수 있나요?", 0, "cash는 현금이에요. 카드는 card, pay by card 로 말해요."],
+              ["I pay card. Give me machine.", "카드로 낼게요. 기계 주세요", 0, "I pay card는 어색해요. Can I pay by card? 가 자연스러워요."]],
+          d: ["by", "card", "pay"] } },
+      { npc: { en: "Of course! Here's your receipt. Your latte will be ready in a minute.", ko: "물론이죠! 영수증 여기 있어요. 라떼는 곧 준비될 거예요.", tip: "receipt는 '리시트'처럼 p를 읽지 않아요. in a minute = 곧, 금방." },
+        me: { ko: "고맙다고 인사하고 마무리해 보세요.", en: "Thank you so much. Have a nice day!", tip: "Thank you so much는 '땡큐 쏘 머치'로 붙어 들려요.",
+          c: [["Thank you so much. Have a nice day!", "정말 고마워요. 좋은 하루 보내세요!", 1],
+              ["Thank you. Goodbye day.", "고마워요. 안녕히.", 0, "'Goodbye day'는 쓰지 않아요. Have a nice day! 가 자연스러워요."],
+              ["Sorry, thank you.", "죄송합니다, 고마워요", 0, "Sorry는 사과예요. 고마울 때는 Thank you 만으로 충분해요."]],
+          d: ["Have", "nice", "you"] } }
+    ]
+  },
+  {
+    id: "restaurant", emoji: "🍽️", title: "식당 주문·계산", lvl: "왕초보",
+    sub: "자리 안내부터 계산까지 한 번에",
+    turns: [
+      { npc: { en: "Hi! Welcome in. How many in your party?", ko: "어서 오세요! 몇 분이세요?", tip: "How many in your party? = 일행이 몇 명이에요? '하우매니 인유어 파티'처럼 붙어 들려요." },
+        me: { ko: "두 명이라고 말해 보세요.", en: "Table for two, please.", tip: "Table for two = 2인 테이블. for와 two가 '퍼투'로 붙어 들려요.",
+          c: [["Table for two, please.", "두 명이요", 1],
+              ["Two peoples, please.", "두 명이요", 0, "people의 복수형은 peoples가 아니에요. Table for two 가 자연스러워요."],
+              ["I am two.", "저는 둘입니다", 0, "'I am two'는 '나는 두 살'처럼 들려요. 인원은 Table for two 예요."]],
+          d: ["for", "two", "Table"] } },
+      { npc: { en: "Great. Can I start you off with something to drink?", ko: "좋아요. 마실 것부터 드릴까요?", tip: "start you off with ~ = ~부터 시작할까요? '캐나이 스타츄오프'처럼 붙어요." },
+        me: { ko: "물 두 잔을 부탁해 보세요.", en: "Two glasses of water, please.", tip: "glass의 복수는 glasses. '글래시즈'로 발음해요.",
+          c: [["Two glasses of water, please.", "물 두 잔 주세요", 1],
+              ["Two water, please.", "물 두 개 주세요", 0, "물은 셀 때 glasses of water 라고 해요."],
+              ["I want water two cup.", "물 두 컵 원해요", 0, "I want ~는 어린아이 말투예요. Two glasses of water, please."]],
+          d: ["of", "glasses", "Two"] } },
+      { npc: { en: "Are you ready to order, or do you need a few more minutes?", ko: "주문하시겠어요, 아니면 조금 더 보시겠어요?", tip: "a few more minutes = 몇 분 더. ready to order = 주문할 준비가 된." },
+        me: { ko: "그릴드 치킨으로 주문해 보세요.", en: "I'll have the grilled chicken, please.", tip: "주문할 때 I'll have ~ 는 '~로 할게요'라는 가장 흔한 표현이에요.",
+          c: [["I'll have the grilled chicken, please.", "그릴드 치킨으로 할게요", 1],
+              ["I eat grilled chicken.", "그릴드 치킨 먹어요", 0, "I eat ~은 '나는 ~를 먹는다'는 설명이에요. 주문은 I'll have ~ 예요."],
+              ["Give me chicken grill.", "치킨 그릴 주세요", 0, "단어 순서가 영어답지 않아요. I'll have the grilled chicken, please."]],
+          d: ["have", "the", "I'll"] } },
+      { npc: { en: "Good choice. Would you like any sides with that?", ko: "좋은 선택이에요. 곁들일 메뉴도 드릴까요?", tip: "sides = 사이드 메뉴. with that = 그것과 함께." },
+        me: { ko: "샐러드를 사이드로 부탁해 보세요.", en: "Could I get a side salad with that?", tip: "Could I get ~? 은 Can I get ~? 보다 조금 더 공손해요.",
+          c: [["Could I get a side salad with that?", "샐러드를 사이드로 주시겠어요?", 1],
+              ["I want salad side.", "샐러드 사이드 원해요", 0, "side salad 가 자연스러운 순서예요."],
+              ["Do you have salad? Yes.", "샐러드 있어요? 네", 0, "질문만 하고 주문은 안 했어요. Could I get a side salad? 로 주문해 보세요."]],
+          d: ["a", "with", "Could"] } },
+      { npc: { en: "How was everything? Would you like the check?", ko: "음식은 어떠셨어요? 계산서 드릴까요?", tip: "check는 미국식, bill은 영국식으로 '계산서'를 뜻해요." },
+        me: { ko: "맛있었다고 하고 계산서를 부탁해 보세요.", en: "It was delicious. Can we get the check, please?", tip: "delicious는 '딜리셔스'. It was ~ 로 과거형을 써요.",
+          c: [["It was delicious. Can we get the check, please?", "맛있었어요. 계산서 주시겠어요?", 1],
+              ["It is delicious. Give me money paper.", "맛있어요. 돈 종이 주세요", 0, "'money paper'는 쓰지 않아요. 계산서는 the check 예요."],
+              ["Very delicious. I go now.", "아주 맛있어요. 이제 갈게요", 0, "계산서를 요청하지 않았어요. Can we get the check? 를 붙여 보세요."]],
+          d: ["the", "get", "we"] } }
+    ]
+  },
+  {
+    id: "airport", emoji: "✈️", title: "공항·입국심사", lvl: "기초",
+    sub: "질문에 짧고 분명하게 답하기",
+    turns: [
+      { npc: { en: "Next, please. Passport, please.", ko: "다음 분요. 여권 주세요.", tip: "입국심사에서는 짧게 말해요. Passport, please. 는 '패스포- 플리즈'처럼 붙어요." },
+        me: { ko: "여권을 건네며 말해 보세요.", en: "Here you go.", tip: "물건을 건넬 때 Here you go. / Here you are. 를 써요.",
+          c: [["Here you go.", "여기 있습니다", 1],
+              ["Yes, I am here.", "네, 저 여기 있어요", 0, "'I am here'는 '나 여기 있어'예요. 물건을 줄 때는 Here you go."],
+              ["Take it.", "받아요", 0, "Take it은 명령처럼 들려요. Here you go. 가 공손해요."]],
+          d: ["Here", "you", "go"] } },
+      { npc: { en: "What's the purpose of your visit?", ko: "방문 목적이 무엇인가요?", tip: "purpose of your visit = 방문 목적. '왓더 퍼퍼스'처럼 붙어 들려요." },
+        me: { ko: "관광하러 왔다고 말해 보세요.", en: "I'm here for sightseeing.", tip: "I'm here for ~ = ~하러 왔어요. sightseeing은 '사이트시잉'.",
+          c: [["I'm here for sightseeing.", "관광하러 왔어요", 1],
+              ["I'm here for tour.", "투어하러 왔어요", 0, "'for tour'보다 for sightseeing 이 자연스러워요."],
+              ["I travel.", "여행해요", 0, "짧지만 목적을 말하지 못했어요. I'm here for sightseeing."]],
+          d: ["for", "here", "I'm"] } },
+      { npc: { en: "How long will you be staying?", ko: "얼마나 머무르실 건가요?", tip: "How long will you be staying? 은 '얼마나 계실 거예요?'라는 질문이에요." },
+        me: { ko: "5일 동안 머문다고 말해 보세요.", en: "I'll be staying for five days.", tip: "I'll be staying for ~ = ~ 동안 머물 거예요. for를 꼭 넣어요.",
+          c: [["I'll be staying for five days.", "5일 동안 머물 거예요", 1],
+              ["I stay five days ago.", "5일 전에 머물렀어요", 0, "ago는 과거예요. 앞으로 머무는 건 I'll be staying for five days."],
+              ["Five days. Yes.", "5일. 네", 0, "단어만으로는 문장이 안 돼요. I'll be staying for five days."]],
+          d: ["be", "for", "staying"] } },
+      { npc: { en: "Do you have a return ticket?", ko: "돌아오는 항공권이 있나요?", tip: "return ticket = 왕복 항공권. '리턴 티킷'처럼 들려요." },
+        me: { ko: "있다고 하고 티켓을 보여주며 말해 보세요.", en: "Yes, I do. Here's my return ticket.", tip: "Do you ~? 질문에는 Yes, I do. 로 답해요.",
+          c: [["Yes, I do. Here's my return ticket.", "네, 있어요. 여기 왕복 티켓이요", 1],
+              ["Yes, I have it. No ticket.", "네 있어요. 티켓은 없어요", 0, "'have it'과 'no ticket'이 모순돼요. Here's my return ticket. 처럼 보여주세요."],
+              ["Yes, is here.", "네, 여기 있어요", 0, "주어가 빠졌어요. Here's my return ticket. 이 자연스러워요."]],
+          d: ["my", "Here's", "do"] } },
+      { npc: { en: "All right, you're good to go. Enjoy your stay.", ko: "좋아요, 통과되셨어요. 즐거운 여행 되세요.", tip: "You're good to go = '가도 좋아요'. '유어 구투 고우'로 붙어요." },
+        me: { ko: "고맙다고 인사해 보세요.", en: "Thank you. Have a good trip!", tip: "Have a good trip! 은 여행 갈 때 하는 인사예요.",
+          c: [["Thank you. Have a good trip!", "감사합니다. 좋은 여행 되세요!", 1],
+              ["Thank you. Good trip go.", "고마워요. 여행 가요", 0, "'Good trip go'는 어색해요. Have a good trip! 이 자연스러워요."],
+              ["Yes, good. Bye.", "네, 좋아요. 안녕", 0, "고맙다는 인사를 넣어 보세요. Thank you. Have a good trip!"]],
+          d: ["a", "good", "Have"] } }
+    ]
+  },
+  {
+    id: "hotel", emoji: "🏨", title: "호텔 체크인", lvl: "왕초보",
+    sub: "예약 확인부터 체크아웃 질문까지",
+    turns: [
+      { npc: { en: "Good evening! Welcome to the Riverside Hotel. Do you have a reservation?", ko: "안녕하세요! 리버사이드 호텔입니다. 예약하셨나요?", tip: "reservation은 '레저베이션'. Do you have a ~? 는 '~ 있나요?'" },
+        me: { ko: "김이라는 이름으로 예약했다고 말해 보세요.", en: "Yes, I have a reservation under the name Kim.", tip: "under the name ~ = ~ 이름으로 예약한. '언더더 네임'처럼 붙어요.",
+          c: [["Yes, I have a reservation under the name Kim.", "네, 김이라는 이름으로 예약했어요", 1],
+              ["Yes, I booked Kim name.", "네, 김 이름으로 예약했어요", 0, "'booked Kim name'은 어색해요. under the name Kim 이 자연스러워요."],
+              ["Yes, reservation is me.", "네, 예약은 접니다", 0, "'reservation is me'는 어색해요. I have a reservation under the name Kim."]],
+          d: ["the", "name", "under"] } },
+      { npc: { en: "Perfect. Could I get your ID and a credit card, please?", ko: "좋습니다. 신분증과 신용카드를 주시겠어요?", tip: "ID는 '아이디'. 해외 호텔에서는 여권을 보여주는 경우가 많아요." },
+        me: { ko: "여권과 카드를 건네며 말해 보세요.", en: "Sure, here's my passport and card.", tip: "Sure는 '물론이죠'라는 편한 긍정이에요.",
+          c: [["Sure, here's my passport and card.", "네, 여기 여권과 카드요", 1],
+              ["Sure, take passport.", "네, 여권 가져요", 0, "Take는 명령처럼 들려요. Here's my passport and card. 가 자연스러워요."],
+              ["Yes, card is mine.", "네, 카드는 제 거예요", 0, "신분증과 카드를 건네는 말이 필요해요. Here's my passport and card."]],
+          d: ["my", "and", "here's"] } },
+      { npc: { en: "You're in room 802. Breakfast is from seven to ten.", ko: "802호입니다. 조식은 7시부터 10시까지예요.", tip: "room 802는 '룸 에이트오투'처럼 숫자를 하나씩 읽어요." },
+        me: { ko: "체크아웃 시간을 물어보세요.", en: "Great. What time is check-out?", tip: "What time is ~? = ~은 몇 시예요? check-out은 '체크아웃'.",
+          c: [["Great. What time is check-out?", "좋아요. 체크아웃은 몇 시예요?", 1],
+              ["Great. Check-out time what?", "좋아요. 체크아웃 시간 뭐?", 0, "의문문 어순이 틀렸어요. What time is check-out? 이 맞아요."],
+              ["Great. I sleep now.", "좋아요. 이제 자요", 0, "체크아웃 시간을 묻지 않았어요. What time is check-out?"]],
+          d: ["is", "time", "What"] } },
+      { npc: { en: "Check-out is at eleven a.m. Do you need help with your luggage?", ko: "체크아웃은 오전 11시예요. 짐 옮기는 것 도와드릴까요?", tip: "luggage는 셀 수 없는 명사라 luggages 라고 하지 않아요." },
+        me: { ko: "괜찮다고 말해 보세요.", en: "No, thanks. I can manage.", tip: "I can manage = '혼자 할 수 있어요'. manage는 '매니지'.",
+          c: [["No, thanks. I can manage.", "괜찮아요, 고마워요. 혼자 할 수 있어요", 1],
+              ["No, I can do myself.", "아니요, 혼자 할 수 있어요", 0, "'do myself'보다 I can manage 가 자연스러워요."],
+              ["Yes, help me a lot.", "네, 많이 도와주세요", 0, "도움이 필요 없다면 No, thanks. 로 시작해요."]],
+          d: ["can", "No", "manage"] } },
+      { npc: { en: "Is there anything else I can help you with?", ko: "더 도와드릴 일이 있을까요?", tip: "Is there anything else ~? = 더 ~한 게 있나요? '이즈데어 애니씽'처럼 붙어요." },
+        me: { ko: "근처 맛집을 추천해 달라고 해 보세요.", en: "Could you recommend a good restaurant nearby?", tip: "recommend는 '레커멘드'. nearby = 근처에.",
+          c: [["Could you recommend a good restaurant nearby?", "근처 맛집 좀 추천해 주시겠어요?", 1],
+              ["Could you recommend good restaurant near?", "근처 좋은 식당 추천해 주세요?", 0, "near는 형용사로 안 쓰여요. nearby 를 붙여 보세요."],
+              ["Where is restaurant?", "식당 어디예요?", 0, "추천을 부탁하는 표현으로 바꿔 보세요. Could you recommend ~?"]],
+          d: ["a", "good", "recommend"] } }
+    ]
+  },
+  {
+    id: "directions", emoji: "🗺️", title: "길 묻기·대중교통", lvl: "기초",
+    sub: "길을 잃었을 때, 버스 노선 물을 때",
+    turns: [
+      { npc: { en: "Hi, you look a little lost. Do you need any help?", ko: "안녕하세요, 길을 잃으신 것 같아요. 도와드릴까요?", tip: "lost는 '로스트'. Do you need any help? = 도움 필요하세요?" },
+        me: { ko: "기차역 가는 길을 물어보세요.", en: "Yes, please. How do I get to the train station?", tip: "How do I get to ~? = ~에 어떻게 가요? get to가 '게러'로 붙어요.",
+          c: [["Yes, please. How do I get to the train station?", "네, 기차역에 어떻게 가요?", 1],
+              ["Yes. Where is train station go?", "네. 기차역 어디로 가요?", 0, "'where is ~ go'는 어순이 틀렸어요. How do I get to ~? 를 쓰세요."],
+              ["Yes, I need train.", "네, 기차 필요해요", 0, "역으로 가는 길을 묻는 표현이 필요해요. How do I get to the train station?"]],
+          d: ["to", "do", "get"] } },
+      { npc: { en: "Sure. Go straight for two blocks and turn left at the bank.", ko: "네. 두 블록 직진해서 은행에서 왼쪽으로 도세요.", tip: "go straight = 직진. for two blocks = 두 블록 동안." },
+        me: { ko: "다시 한번 확인하며 따라 말해 보세요.", en: "Go straight two blocks, then turn left at the bank — got it.", tip: "Got it. 은 '알겠어요'라는 짧은 확인 표현이에요.",
+          c: [["Go straight two blocks, then turn left at the bank — got it.", "두 블록 직진하고 은행에서 왼쪽, 알겠어요", 1],
+              ["Yes, go bank left.", "네, 은행 왼쪽 가요", 0, "순서를 다시 말해 주세요. Go straight two blocks, then turn left."],
+              ["Turn left straight.", "왼쪽으로 직진하세요", 0, "'turn left straight'는 반대말이 섞였어요. 직진 후 왼쪽이에요."]],
+          d: ["then", "at", "straight"] } },
+      { npc: { en: "It's about a ten-minute walk from here.", ko: "여기서 걸어서 10분쯤 걸려요.", tip: "a ten-minute walk = 10분 거리. 숫자와 명사를 하이픈으로 붙여요." },
+        me: { ko: "버스가 더 빠른지 물어보세요.", en: "Is it faster to take the bus?", tip: "Is it faster to ~? = ~하는 게 더 빨라요?",
+          c: [["Is it faster to take the bus?", "버스 타는 게 더 빨라요?", 1],
+              ["Bus is fast?", "버스 빨라요?", 0, "더 자연스러운 의문문은 Is it faster to take the bus? 예요."],
+              ["I take bus fast.", "버스 빨리 타요", 0, "질문 형태로 바꿔 보세요. Is it faster to take the bus?"]],
+          d: ["to", "it", "take"] } },
+      { npc: { en: "The bus is quicker, but you'll need to change lines.", ko: "버스가 더 빨라요. 대신 노선을 갈아타야 해요.", tip: "change lines = 노선을 갈아타다. you'll need to = ~해야 해요." },
+        me: { ko: "몇 번 버스를 타야 하는지 물어보세요.", en: "Which bus should I take?", tip: "Which bus should I take? = 몇 번 버스를 타야 하나요?",
+          c: [["Which bus should I take?", "몇 번 버스를 타야 해요?", 1],
+              ["What bus number?", "무슨 버스 번호?", 0, "'What bus number'는 어색해요. Which bus should I take? 가 자연스러워요."],
+              ["How bus take?", "버스 어떻게 타요?", 0, "어순이 틀렸어요. Which bus should I take?"]],
+          d: ["should", "take", "Which"] } },
+      { npc: { en: "Take the 402 and get off at Central Station.", ko: "402번을 타고 센트럴역에서 내리세요.", tip: "get off = 내리다. get on = 타다. 402는 '포오투'로 읽어요." },
+        me: { ko: "도움에 고맙다고 인사해 보세요.", en: "Thank you so much for your help!", tip: "Thank you for ~ = ~해 주셔서 고마워요. for가 '퍼'로 약해져요.",
+          c: [["Thank you so much for your help!", "도와주셔서 정말 고마워요!", 1],
+              ["Thank you. Good luck help.", "고마워요. 행운을 빌어요 도움", 0, "'Good luck help'는 쓰지 않아요. Thank you so much for your help!"],
+              ["Okay. Bye bye.", "알겠어요. 안녕", 0, "도움을 받았으니 고맙다고 인사해 보세요."]],
+          d: ["for", "your", "so"] } }
+    ]
+  },
+  {
+    id: "shopping", emoji: "🛍️", title: "쇼핑·사이즈/가격", lvl: "왕초보",
+    sub: "사이즈 묻고, 입어보고, 계산하기",
+    turns: [
+      { npc: { en: "Hi! Let me know if you need anything.", ko: "안녕하세요! 필요하시면 말씀해 주세요.", tip: "Let me know = 알려 주세요. '렘미 노우'처럼 붙어요." },
+        me: { ko: "이 옷의 더 작은 사이즈가 있는지 물어보세요.", en: "Thanks. Do you have this in a smaller size?", tip: "Do you have this in a ~ size? = 이거 ~ 사이즈로 있나요?",
+          c: [["Thanks. Do you have this in a smaller size?", "고마워요. 이거 더 작은 사이즈 있나요?", 1],
+              ["Thanks. This small size?", "고마워요. 이거 작은 사이즈?", 0, "질문 문장을 완성해 보세요. Do you have this in a smaller size?"],
+              ["Thanks. Give me small.", "고마워요. 작은 거 주세요", 0, "Give me는 명령처럼 들려요. Do you have ~? 로 물어보세요."]],
+          d: ["in", "a", "have"] } },
+      { npc: { en: "Let me check. What size are you looking for?", ko: "확인해 볼게요. 어떤 사이즈를 찾으세요?", tip: "What size are you looking for? = 어떤 사이즈 찾으세요?" },
+        me: { ko: "미디엄 사이즈를 찾는다고 말해 보세요.", en: "I'm looking for a medium.", tip: "I'm looking for ~ = ~을 찾고 있어요. 이 패턴 하나면 쇼핑이 편해져요.",
+          c: [["I'm looking for a medium.", "미디엄 사이즈를 찾고 있어요", 1],
+              ["I want medium size.", "미디엄 사이즈 원해요", 0, "I want ~보다 I'm looking for ~ 가 매장에서 자연스러워요."],
+              ["Medium. Me.", "미디엄. 나.", 0, "문장으로 말해 보세요. I'm looking for a medium."]],
+          d: ["for", "a", "looking"] } },
+      { npc: { en: "Here you go. The fitting room is right over there.", ko: "여기 있어요. 탈의실은 저쪽에 있어요.", tip: "fitting room = 탈의실. right over there = 바로 저쪽." },
+        me: { ko: "이 옷이 얼마인지 물어보세요.", en: "Thanks. How much is this shirt?", tip: "How much is ~? = ~은 얼마예요? this와 shirt가 붙어 들려요.",
+          c: [["Thanks. How much is this shirt?", "고마워요. 이 셔츠 얼마예요?", 1],
+              ["Thanks. This shirt how many money?", "고마워요. 이 셔츠 돈 얼마?", 0, "'how many money'는 쓰지 않아요. How much is ~? 예요."],
+              ["Thanks. Price?", "고마워요. 가격?", 0, "한 단어로도 통하지만 How much is this shirt? 가 자연스러워요."]],
+          d: ["is", "much", "this"] } },
+      { npc: { en: "It's thirty-nine dollars. We have twenty percent off today.", ko: "39달러예요. 오늘 20퍼센트 할인이에요.", tip: "twenty percent off = 20% 할인. '퍼센트 오프'로 붙어요." },
+        me: { ko: "입어봐도 되는지 물어보세요.", en: "Nice. Can I try it on?", tip: "try it on = 입어보다. 대명사 it이 on 앞에 와요.",
+          c: [["Nice. Can I try it on?", "좋네요. 입어봐도 될까요?", 1],
+              ["Nice. Can I try on it?", "좋네요. 입어봐도 될까요?", 0, "어순이 달라요. try it on 처럼 대명사가 중간에 와요."],
+              ["Nice. I wear it.", "좋네요. 입어볼게요", 0, "허락을 구하려면 Can I try it on? 이에요."]],
+          d: ["it", "on", "try"] } },
+      { npc: { en: "Of course. How would you like to pay?", ko: "물론이죠. 어떻게 계산하시겠어요?", tip: "How would you like to pay? = 결제 방법을 묻는 표현이에요." },
+        me: { ko: "카드로 계산하고 영수증을 달라고 해 보세요.", en: "I'll pay by card. Can I get a receipt?", tip: "receipt는 '리시트'. p를 읽지 않아요.",
+          c: [["I'll pay by card. Can I get a receipt?", "카드로 낼게요. 영수증 받을 수 있나요?", 1],
+              ["I'll pay card. Give receipt.", "카드로 낼게요. 영수증 주세요", 0, "by card, Can I get a receipt? 로 공손하게 말해요."],
+              ["Card. Receipt. Yes.", "카드. 영수증. 네.", 0, "문장으로 만들어 보세요. I'll pay by card."]],
+          d: ["by", "a", "get"] } }
+    ]
+  },
+  {
+    id: "smalltalk", emoji: "👋", title: "원어민 스몰토크", lvl: "기초",
+    sub: "날씨·취미·출신, 어색하지 않게 이어가기",
+    turns: [
+      { npc: { en: "Beautiful weather today, isn't it?", ko: "오늘 날씨 좋네요, 그렇죠?", tip: "isn't it? 은 '이즈니'처럼 붙는 부가 질문이에요." },
+        me: { ko: "날씨가 정말 좋다고 맞장구쳐 보세요.", en: "Yeah, it's perfect. I love this time of year.", tip: "it's perfect = 딱 좋아요. this time of year = 이맘때.",
+          c: [["Yeah, it's perfect. I love this time of year.", "네, 딱 좋아요. 이맘때가 좋아요", 1],
+              ["Yeah, weather is good good.", "네, 날씨 좋아 좋아", 0, "good good은 어색해요. it's perfect 처럼 말해 보세요."],
+              ["Yes, weather.", "네, 날씨.", 0, "한 단어보다 짧은 문장으로 이어가 보세요."]],
+          d: ["it's", "this", "love"] } },
+      { npc: { en: "First time here? You don't look like a local.", ko: "여기 처음이세요? 현지인처럼 안 보이시네요.", tip: "You don't look like ~ = ~처럼 안 보여요. local = 현지인." },
+        me: { ko: "여기 처음 왔다고 말해 보세요.", en: "Actually, yes — it's my first trip here.", tip: "Actually = 사실은. 첫 방문은 It's my first trip here.",
+          c: [["Actually, yes — it's my first trip here.", "사실 네, 여기 처음 여행이에요", 1],
+              ["Yes, I'm first.", "네, 저는 처음이에요", 0, "'I'm first'는 '내가 1등'이라는 뜻이에요. It's my first trip here."],
+              ["No, I'm local.", "아니요, 현지인이에요", 0, "현지인이 아니라면 Actually, yes — it's my first trip here."]],
+          d: ["my", "first", "it's"] } },
+      { npc: { en: "Nice! What do you do for fun?", ko: "좋네요! 취미로 뭐 하세요?", tip: "What do you do for fun? = 취미가 뭐예요? '왓두유두'처럼 붙어요." },
+        me: { ko: "등산과 사진 찍기를 좋아한다고 말하고 되물어 보세요.", en: "I like hiking and taking photos. How about you?", tip: "How about you? = 당신은요? 대화를 이어가는 필수 표현이에요.",
+          c: [["I like hiking and taking photos. How about you?", "등산이랑 사진 찍는 걸 좋아해요. 당신은요?", 1],
+              ["I like hike and photo. What you?", "등산이랑 사진 좋아해요. 너 뭐?", 0, "hiking, taking photos, How about you? 로 자연스럽게 말해요."],
+              ["Fun is nothing.", "재미는 없어요", 0, "취미를 말해 보세요. I like hiking and taking photos."]],
+          d: ["and", "about", "taking"] } },
+      { npc: { en: "Same! Where are you from?", ko: "저도요! 어디서 오셨어요?", tip: "Where are you from? = 어디 출신이에요? from이 '프럼'으로 약해져요." },
+        me: { ko: "한국에서 왔다고 하고 영어를 1년 배웠다고 말해 보세요.", en: "I'm from Korea. I've been learning English for a year.", tip: "I've been ~ing for ~ = ~동안 ~해 왔어요.",
+          c: [["I'm from Korea. I've been learning English for a year.", "한국에서 왔어요. 영어를 1년 배웠어요", 1],
+              ["I'm Korea. I learn English 1 year.", "한국이에요. 영어 1년 배웠어요", 0, "I'm from Korea. I've been learning English for a year. 가 자연스러워요."],
+              ["Korea. English study.", "한국. 영어 공부.", 0, "문장으로 이어 말해 보세요."]],
+          d: ["from", "been", "for"] } },
+      { npc: { en: "Your English is great! Well, it was nice talking to you.", ko: "영어 잘하시네요! 그럼, 만나서 반가웠어요.", tip: "It was nice talking to you. = 만나서 반가웠어요. '잇워즈 나이스 토킹투유'로 붙어요." },
+        me: { ko: "나도 반가웠다고 인사해 보세요.", en: "Thanks, it was nice talking to you too!", tip: "too를 붙이면 '나도요'가 돼요.",
+          c: [["Thanks, it was nice talking to you too!", "고마워요, 저도 만나서 반가웠어요!", 1],
+              ["Thanks, you too nice.", "고마워요, 너도 좋아요", 0, "'you too nice'는 어색해요. it was nice talking to you too!"],
+              ["Okay, bye.", "네, 안녕", 0, "칭찬에 고맙다고 답하고 인사해 보세요."]],
+          d: ["too", "nice", "was"] } }
+    ]
+  },
+  {
+    id: "pharmacy", emoji: "🏥", title: "약국·도움 요청", lvl: "기초",
+    sub: "아픈 곳 설명하고, 약 받아오기",
+    turns: [
+      { npc: { en: "Hi, how can I help you today?", ko: "안녕하세요, 뭐 도와드릴까요?", tip: "How can I help you? = 무엇을 도와드릴까요? '하우캐나이 헬퓨'로 붙어요." },
+        me: { ko: "목이 아프다고 말하고 약이 있는지 물어보세요.", en: "I have a sore throat. Do you have anything for it?", tip: "sore throat = 목 감기. anything for it = 그거에 듣는 약.",
+          c: [["I have a sore throat. Do you have anything for it?", "목이 아파요. 이거에 듣는 약 있나요?", 1],
+              ["My throat is sick. Give medicine.", "목이 아파요. 약 주세요", 0, "'throat is sick'보다 I have a sore throat. 이 자연스러워요."],
+              ["I have throat. Anything?", "목 있어요. 뭐 있어요?", 0, "'I have throat'는 뜻이 통하지 않아요. I have a sore throat."]],
+          d: ["for", "a", "anything"] } },
+      { npc: { en: "I'm sorry to hear that. Do you have any allergies?", ko: "안됐네요. 알레르기가 있으신가요?", tip: "allergies는 '앨러지즈'. I'm sorry to hear that. = 안됐어요." },
+        me: { ko: "알레르기가 없다고 말해 보세요.", en: "No, I don't have any allergies.", tip: "any는 부정문에서 '아무 ~도'로 쓰여요.",
+          c: [["No, I don't have any allergies.", "아니요, 알레르기는 없어요", 1],
+              ["No, allergy no.", "아니요, 알레르기 없어요", 0, "문장으로 말해 보세요. I don't have any allergies."],
+              ["Yes, I have allergy no.", "네, 알레르기 없어요", 0, "Yes와 no가 섞였어요. 없다면 No, I don't have any allergies."]],
+          d: ["any", "don't", "have"] } },
+      { npc: { en: "These lozenges should help. Take one every four hours.", ko: "이 목캔디가 도움이 될 거예요. 4시간마다 하나씩 드세요.", tip: "lozenges = 목캔디. every four hours = 4시간마다." },
+        me: { ko: "음식과 함께 먹어도 되는지 물어보세요.", en: "Got it. Is it okay to take it with food?", tip: "Is it okay to ~? = ~해도 되나요? '이지토케이 투'로 붙어요.",
+          c: [["Got it. Is it okay to take it with food?", "알겠어요. 음식이랑 같이 먹어도 되나요?", 1],
+              ["Got it. Can I eat together?", "알겠어요. 같이 먹어도 돼요?", 0, "'eat together'는 누군가와 같이 먹는다는 뜻이에요. with food 가 정확해요."],
+              ["Got it. Food okay?", "알겠어요. 음식 괜찮아요?", 0, "Is it okay to take it with food? 로 물어보세요."]],
+          d: ["to", "with", "okay"] } },
+      { npc: { en: "Yes, with or without food. That's seven dollars.", ko: "네, 음식이랑 같이 드셔도 되고 아니어도 돼요. 7달러예요.", tip: "with or without = 있어도 없어도. That's ~ = ~예요(가격)." },
+        me: { ko: "10달러를 내고 봉투를 달라고 해 보세요.", en: "Here's ten dollars. Could I have a bag, please?", tip: "Could I have ~? = ~ 주시겠어요? 공손한 요청이에요.",
+          c: [["Here's ten dollars. Could I have a bag, please?", "10달러요. 봉투 하나 주시겠어요?", 1],
+              ["Here's ten dollars. Give bag.", "10달러요. 봉투 주세요", 0, "Give bag은 명령조예요. Could I have a bag, please?"],
+              ["Ten dollars. Bag?", "10달러. 봉투?", 0, "문장으로 말해 보세요. Could I have a bag, please?"]],
+          d: ["have", "a", "Could"] } },
+      { npc: { en: "Sure. Feel better soon!", ko: "네. 빨리 나으세요!", tip: "Feel better soon! = 빨리 나으세요. 아픈 사람에게 하는 인사예요." },
+        me: { ko: "고맙다고 인사하고 마무리해 보세요.", en: "Thank you. Have a good night!", tip: "Have a good night! 은 저녁 인사로 '좋은 밤 보내세요'예요.",
+          c: [["Thank you. Have a good night!", "고마워요. 좋은 밤 보내세요!", 1],
+              ["Thank you. Good night day.", "고마워요. 좋은 밤 낮.", 0, "'Good night day'는 쓰지 않아요. Have a good night!"],
+              ["Yes. Feel better.", "네. 나아지세요.", 0, "고맙다고 인사해 보세요. Thank you."]],
+          d: ["a", "good", "Have"] } }
+    ]
+  }
+];
+
+const PATTERNS = [
+  { id: "p1", p: "Can I get ~?", ko: "~ 주시겠어요? (주문할 때)", tip: "카페·식당 주문의 기본. get과 a가 붙어 '캐나이 게러'처럼 들려요.",
+    ex: [["a latte", "라떼 한 잔"], ["a table for two", "2인 테이블"], ["this to go", "이거 포장"], ["some water", "물 좀"]] },
+  { id: "p2", p: "I'd like ~", ko: "~로 주세요 / ~을 원해요", tip: "I'd like = I would like. want보다 훨씬 공손해요.",
+    ex: [["a coffee", "커피 한 잔"], ["the chicken salad", "치킨 샐러드"], ["a window seat", "창가 자리"], ["two tickets", "표 두 장"]] },
+  { id: "p3", p: "I'd like to ~", ko: "~하고 싶어요", tip: "뒤에는 동사원형이 와요. check in, pay by card 처럼.",
+    ex: [["check in", "체크인하고 싶어요"], ["change my reservation", "예약을 바꾸고 싶어요"], ["try this on", "이거 입어보고 싶어요"], ["pay by card", "카드로 결제하고 싶어요"]] },
+  { id: "p4", p: "Where is ~?", ko: "~이 어디예요?", tip: "Where is 다음에 장소만 넣으면 끝. is와 the가 붙어 '이즈더'로 들려요.",
+    ex: [["the restroom", "화장실"], ["the elevator", "엘리베이터"], ["the bus stop", "버스 정류장"], ["gate twelve", "12번 게이트"]] },
+  { id: "p5", p: "How much is ~?", ko: "~은 얼마예요?", tip: "가격 물을 때 가장 빠른 문장. much is가 '머치즈'로 붙어요.",
+    ex: [["this", "이거"], ["a ticket to Busan", "부산행 표"], ["a night here", "여기 1박"], ["the set menu", "세트 메뉴"]] },
+  { id: "p6", p: "Could you help me ~?", ko: "~ 좀 도와주시겠어요?", tip: "Could you가 Can you보다 공손해요.",
+    ex: [["with my bag", "가방 좀 들어주세요"], ["find my phone", "휴대폰 찾는 것 좀 도와주세요"], ["print this", "이거 출력하는 것 좀 도와주세요"], ["open this", "이거 열어주세요"]] },
+  { id: "p7", p: "Do you have ~?", ko: "~ 있나요?", tip: "매장·약국에서 재고를 물을 때 가장 많이 써요.",
+    ex: [["a smaller size", "더 작은 사이즈"], ["this in black", "이거 검은색"], ["anything for a cold", "감기약"], ["a charger", "충전기"]] },
+  { id: "p8", p: "Can you ~?", ko: "~해 주시겠어요?", tip: "부탁할 때. can과 you가 붙어 '캔유'로 들려요.",
+    ex: [["take a photo of us", "저희 사진 좀 찍어주세요"], ["speak slowly", "천천히 말해 주세요"], ["repeat that", "다시 말해 주세요"], ["wait a minute", "잠시만 기다려 주세요"]] },
+  { id: "p9", p: "I'm looking for ~", ko: "~을 찾고 있어요", tip: "매장 직원에게 말을 걸 때 가장 편한 문장이에요.",
+    ex: [["the fitting room", "탈의실"], ["a pharmacy", "약국"], ["my friend", "제 친구"], ["a cheap hotel", "저렴한 호텔"]] },
+  { id: "p10", p: "How do I get to ~?", ko: "~에 어떻게 가요?", tip: "get to가 '게러'로 붙어요. 길 물을 때 이 한 문장이면 돼요.",
+    ex: [["the airport", "공항"], ["the beach", "해변"], ["downtown", "시내"], ["the subway station", "지하철역"]] },
+  { id: "p11", p: "What time is ~?", ko: "~은 몇 시예요?", tip: "시간을 확인할 때. time is가 '타임이즈'로 붙어요.",
+    ex: [["check-out", "체크아웃"], ["the last train", "막차"], ["breakfast", "조식"], ["the meeting", "회의"]] },
+  { id: "p12", p: "Is there ~ near here?", ko: "이 근처에 ~ 있나요?", tip: "Is there가 '이즈데어'로 붙어요. 여행지에서 정말 자주 써요.",
+    ex: [["a convenience store", "편의점"], ["a good café", "괜찮은 카페"], ["an ATM", "ATM"], ["a bus stop", "버스 정류장"]] },
+  { id: "p13", p: "I need ~", ko: "~이 필요해요", tip: "급할 때 필요한 것을 바로 말하는 문장이에요.",
+    ex: [["a doctor", "의사"], ["a bag", "봉투"], ["some help", "도움"], ["more time", "시간 좀 더"]] },
+  { id: "p14", p: "Can I pay by ~?", ko: "~로 계산할 수 있나요?", tip: "결제 수단을 물을 때는 pay by ~ 를 써요.",
+    ex: [["card", "카드"], ["cash", "현금"], ["phone", "휴대폰 결제"], ["traveler's check", "여행자 수표"]] },
+  { id: "p15", p: "I'll have ~", ko: "~로 할게요 (주문)", tip: "식당 주문의 기본. have가 '햅'처럼 가볍게 들려요.",
+    ex: [["the steak", "스테이크"], ["the same thing", "같은 걸로"], ["a large one", "큰 걸로"], ["just water", "물만"]] },
+  { id: "p16", p: "Where can I ~?", ko: "어디서 ~할 수 있어요?", tip: "Where can I 다음에 동사원형을 넣어요.",
+    ex: [["buy a ticket", "표를 어디서 사요"], ["find a taxi", "택시를 어디서 타요"], ["charge my phone", "휴대폰을 어디서 충전해요"], ["get a SIM card", "유심을 어디서 사요"]] },
+  { id: "p17", p: "Can you recommend ~?", ko: "~ 추천해 주시겠어요?", tip: "여행지에서 메뉴·장소를 고를 때 필수 문장이에요.",
+    ex: [["a good restaurant", "맛집"], ["a local dish", "현지 음식"], ["something nearby", "근처 갈 만한 곳"], ["a cheap one", "저렴한 것"]] },
+  { id: "p18", p: "It's my first time ~", ko: "~은 처음이에요", tip: "first time 다음에 here, in Korea, trying this 처럼 붙여요.",
+    ex: [["here", "여기는 처음이에요"], ["in Korea", "한국은 처음이에요"], ["flying alone", "혼자 비행기 타는 건 처음이에요"], ["trying this", "이거 해보는 건 처음이에요"]] },
+  { id: "p19", p: "I have a ~", ko: "~이 있어요 / ~이 아파요", tip: "증상을 말할 때. I have a 다음에 증상을 넣어요.",
+    ex: [["headache", "두통이 있어요"], ["sore throat", "목이 아파요"], ["reservation", "예약이 있어요"], ["question", "질문이 있어요"]] },
+  { id: "p20", p: "Is it okay to ~?", ko: "~해도 되나요?", tip: "허락을 구할 때. Is it okay to 다음에 동사원형.",
+    ex: [["sit here", "여기 앉아도 돼요"], ["take photos", "사진 찍어도 돼요"], ["pay later", "나중에 계산해도 돼요"], ["bring my dog", "강아지 데려와도 돼요"]] },
+  { id: "p21", p: "How long does it take to ~?", ko: "~하는 데 얼마나 걸려요?", tip: "does it take to가 '더지테이크투'로 붙어요.",
+    ex: [["get there", "거기까지"], ["check in", "체크인하는 데"], ["finish this", "이거 끝내는 데"], ["walk to the station", "역까지 걷는 데"]] },
+  { id: "p22", p: "What's the best way to ~?", ko: "~하는 가장 좋은 방법이 뭐예요?", tip: "What's the best way to 다음에 동사원형.",
+    ex: [["get downtown", "시내 가는"], ["learn English", "영어 배우는"], ["save money", "돈 아끼는"], ["see the city", "도시를 둘러보는"]] },
+  { id: "p23", p: "Would you like ~?", ko: "~ 드릴까요? / ~하시겠어요?", tip: "내가 상대에게 물을 때 써요. 원어민 친구에게도 그대로.",
+    ex: [["some water", "물 좀 드릴까요"], ["a bag", "봉투 필요하세요"], ["to sit down", "앉으시겠어요"], ["a receipt", "영수증 드릴까요"]] },
+  { id: "p24", p: "Thanks for ~", ko: "~해 주셔서 감사해요", tip: "Thanks for 다음에는 명사나 -ing가 와요.",
+    ex: [["your help", "도와주셔서"], ["waiting", "기다려 주셔서"], ["the tip", "팁 알려주셔서"], ["coming", "와 주셔서"]] },
+  { id: "p25", p: "Let me ~", ko: "제가 ~할게요", tip: "Let me가 '렘미'로 붙어요. 대화에서 정말 자주 들려요.",
+    ex: [["check", "확인해 볼게요"], ["help you", "도와드릴게요"], ["try", "해볼게요"], ["ask", "물어볼게요"]] },
+  { id: "p26", p: "I'm here for ~", ko: "~하러 왔어요", tip: "입국심사·접수처에서 목적을 말할 때.",
+    ex: [["sightseeing", "관광"], ["business", "출장"], ["a meeting", "회의"], ["a week", "일주일"]] }
+];
+
+const LINKING = [
+  { id: "l1", w: "want to", s: "wanna", ko: "~하고 싶다", ex: "I want to go home.", sp: "I wanna go home.", ek: "집에 가고 싶어.",
+    tip: "to의 t가 거의 사라져 '워너'로 들려요. want to를 못 찾겠으면 wanna를 떠올려 보세요." },
+  { id: "l2", w: "going to", s: "gonna", ko: "~할 거야", ex: "I'm going to take a taxi.", sp: "I'm gonna take a taxi.", ek: "택시 탈 거야.",
+    tip: "going to는 대화에서 거의 항상 gonna 로 들려요." },
+  { id: "l3", w: "a lot of", s: "alotta", ko: "많은", ex: "There are a lot of people here.", sp: "There are alotta people here.", ek: "여기 사람이 많아.",
+    tip: "lot of가 뭉개져 '얼러러'처럼 들려요. 세 단어가 한 덩어리로 지나가요." },
+  { id: "l4", w: "got to", s: "gotta", ko: "~해야 해", ex: "I've got to go now.", sp: "I've gotta go now.", ek: "이제 가야 해.",
+    tip: "got to의 t가 사라져 '가라'로 들려요." },
+  { id: "l5", w: "kind of", s: "kinda", ko: "좀, 약간", ex: "It's kind of expensive.", sp: "It's kinda expensive.", ek: "좀 비싸.",
+    tip: "kind of는 '카인다'. of의 f가 사라져요." },
+  { id: "l6", w: "out of", s: "outta", ko: "~이 다 떨어져", ex: "We're out of milk.", sp: "We're outta milk.", ek: "우유가 다 떨어졌어.",
+    tip: "out of가 '아우라'처럼 붙어요." },
+  { id: "l7", w: "let me", s: "lemme", ko: "내가 ~할게", ex: "Let me check the menu.", sp: "Lemme check the menu.", ek: "메뉴 좀 볼게요.",
+    tip: "let의 t가 사라지고 me가 붙어 '렘미'로 들려요." },
+  { id: "l8", w: "give me", s: "gimme", ko: "나에게 ~ 줘", ex: "Give me a second.", sp: "Gimme a second.", ek: "잠깐만.",
+    tip: "give me가 '기미'로 붙어요." },
+  { id: "l9", w: "did you", s: "didja", ko: "~했어?", ex: "Did you eat yet?", sp: "Didja eat yet?", ek: "밥 먹었어?",
+    tip: "did you가 '디쥬/디자'로 붙어요. 질문에서 자주 들려요." },
+  { id: "l10", w: "what are you", s: "whaddaya", ko: "너 뭐 ~해?", ex: "What are you doing?", sp: "Whaddaya doing?", ek: "뭐 해?",
+    tip: "what are you가 '와더야'로 뭉개져요. 세 단어가 한 덩어리예요." },
+  { id: "l11", w: "don't you", s: "doncha", ko: "~하지 않아?", ex: "Don't you like it?", sp: "Doncha like it?", ek: "그거 안 좋아해?",
+    tip: "don't you가 '돈차'로 붙어요." },
+  { id: "l12", w: "come on", s: "c'mon", ko: "이리 와 / 힘내", ex: "Come on, we're late.", sp: "C'mon, we're late.", ek: "빨리, 늦었어.",
+    tip: "come on이 '커몬'으로 붙어요." }
+];
+
+/* ============================================================
+   앱 로직 — 말문 트이기
+   ============================================================ */
+(function () {
+  "use strict";
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KEY = "malmun.v1";
+  function freshState() {
+    return { theme: "sky", showKo: true, speed: 1, review: [], done: [], spoken: 0, lastPlay: null, patPick: {} };
+  }
+  const SPEAKER = { cafe: "카페 직원", restaurant: "서버", airport: "입국 심사관", hotel: "호텔 직원", directions: "지나가던 사람", shopping: "매장 직원", smalltalk: "옆자리 사람", pharmacy: "약사" };
+
+  let state = loadState();
+  let revRevealed = false;
+  let resetArmed = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return freshState();
+      const d = JSON.parse(raw) || {};
+      const s = Object.assign(freshState(), d);
+      if (!Array.isArray(s.review)) s.review = [];
+      if (!Array.isArray(s.done)) s.done = [];
+      if (typeof s.spoken !== "number") s.spoken = 0;
+      if (typeof s.patPick !== "object" || !s.patPick) s.patPick = {};
+      if (s.theme !== "pink" && s.theme !== "sky") s.theme = "sky";
+      if (typeof s.speed !== "number") s.speed = 1;
+      return s;
+    } catch (e) {
+      const s = freshState();
+      s._noStore = true;
+      return s;
+    }
+  }
+  let storeBroken = false;
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch (e) { storeBroken = true; return false; }
+  }
+
+  /* ---------------- 음성 (TTS) ---------------- */
+  const TTS_OK = typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance !== "undefined";
+  let ttsWarned = false;
+
+  function pickVoice() {
+    if (!TTS_OK) return null;
+    let vs = [];
+    try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { return null; }
+    if (!vs.length) return null;
+    const tries = [/^en[-_]us$/i, /^en[-_]gb$/i, /^en/i];
+    for (let i = 0; i < tries.length; i++) {
+      for (let j = 0; j < vs.length; j++) if (tries[i].test(vs[j].lang || "")) return vs[j];
+    }
+    return null;
+  }
+
+  function speak(text, rate) {
+    if (!text) return;
+    if (!TTS_OK) {
+      if (!ttsWarned) { ttsWarned = true; toast("이 환경에서는 음성 재생을 지원하지 않아요"); }
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = Number(rate) || state.speed || 1;
+      u.pitch = 1;
+      const v = pickVoice();
+      if (v) { u.voice = v; if (!u.lang) u.lang = v.lang; }
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      if (!ttsWarned) { ttsWarned = true; toast("음성을 재생할 수 없어요"); }
+    }
+  }
+  if (TTS_OK) {
+    try { window.speechSynthesis.addEventListener("voiceschanged", () => {}); } catch (e) {}
+  }
+
+  /* ---------------- 유틸 ---------------- */
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("on"), 2100);
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function dateLabel() {
+    const d = new Date();
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
+  }
+
+  function todayIndex() {
+    const d = new Date();
+    const start = new Date(d.getFullYear(), 0, 0);
+    const day = Math.floor((d - start) / 86400000);
+    return day % SCENARIOS.length;
+  }
+
+  function similarity(spoken, target) {
+    const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+    const A = norm(spoken), B = norm(target);
+    if (!A.length || !B.length) return 0;
+    const used = [];
+    let hit = 0;
+    A.forEach((w) => {
+      for (let j = 0; j < B.length; j++) {
+        if (used.indexOf(j) === -1 && B[j] === w) { used.push(j); hit++; break; }
+      }
+    });
+    return Math.min(1, hit / B.length);
+  }
+
+  function isSaved(en) { return state.review.some((r) => r.en === en); }
+
+  function addReview(item) {
+    if (isSaved(item.en)) { toast("이미 복습함에 있어요"); return; }
+    state.review.push({ en: item.en, ko: item.ko || "", src: item.src || "표현", level: 0, added: Date.now() });
+    save();
+    toast("복습함에 담았어요 ★");
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const btn = $("#themeBtn");
+    if (btn) {
+      btn.textContent = state.theme === "sky" ? "🌤️" : "🌸";
+      btn.setAttribute("aria-label", state.theme === "sky" ? "핑크 테마로 바꾸기" : "하늘 테마로 바꾸기");
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", state.theme === "sky" ? "#eaf5fd" : "#fdeef5");
+  }
+
+  function updateBadge() {
+    const tab = $('.tab[data-nav="review"]');
+    if (!tab) return;
+    const n = state.review.filter((r) => r.level < 3).length;
+    let b = tab.querySelector(".badge");
+    if (n > 0) {
+      if (!b) { b = document.createElement("span"); b.className = "badge"; tab.appendChild(b); }
+      b.textContent = String(n);
+    } else if (b) b.remove();
+  }
+
+  /* ---------------- 홈 ---------------- */
+  function renderHome() {
+    const s = SCENARIOS[todayIndex()];
+    const active = state.review.filter((r) => r.level < 3).length;
+    const v = $("#view-home");
+    v.innerHTML =
+      '<div class="card hero">' +
+        '<div class="hero-top"><span class="pill">TODAY</span><span class="muted">' + dateLabel() + "</span></div>" +
+        "<h1>오늘도 <span class=\"hl\">입을 떼볼까요?</span></h1>" +
+        "<p>여행·일상에서 바로 쓰는 대화 5턴이면 충분해요.<br>듣고, 따라 말하면 오늘 쓸 문장이 남아요.</p>" +
+        '<div class="stat-row">' +
+          '<div class="stat"><b>' + state.spoken + "</b><span>말한 문장</span></div>" +
+          '<div class="stat"><b>' + state.done.length + "<em>/" + SCENARIOS.length + "</em></b><span>완료한 대화</span></div>" +
+          '<div class="stat"><b>' + active + "</b><span>복습 대기</span></div>" +
+        "</div>" +
+      "</div>" +
+      '<div class="sec-title"><span>오늘의 추천 대화</span><button class="link" data-act="go" data-view="scenarios">전체 보기</button></div>' +
+      '<div class="card today">' +
+        '<div class="big">' + s.emoji + "</div>" +
+        '<div class="today-body">' +
+          '<div class="tt">' + esc(s.title) + "</div>" +
+          '<div class="ts">' + esc(s.sub) + "</div>" +
+          '<div class="tmeta"><span class="tag">' + s.turns.length + '턴</span><span class="tag lv">' + esc(s.lvl) + "</span>" +
+            (state.done.indexOf(s.id) > -1 ? '<span class="tag done">완료 ✓</span>' : "") +
+          "</div>" +
+        "</div>" +
+      "</div>" +
+      '<button class="btn" data-act="start" data-id="' + s.id + '">바로 시작하기 →</button>' +
+      '<div class="sec-title"><span>바로가기</span></div>' +
+      '<div class="tiles">' +
+        '<button class="tile" data-act="go" data-view="patterns"><span class="ti">🧩</span><b>만능 패턴</b><span>' + PATTERNS.length + "개</span></button>" +
+        '<button class="tile" data-act="go" data-view="linking"><span class="ti">🎧</span><b>연음 훈련</b><span>' + LINKING.length + "개</span></button>" +
+        '<button class="tile" data-act="go" data-view="review"><span class="ti">🔁</span><b>내 복습함</b><span>' + active + "개 대기</span></button>" +
+      "</div>" +
+      '<div class="sec-title"><span>설정</span></div>' +
+      '<div class="card pad">' +
+        '<div class="row"><div class="rlabel"><b>테마</b><span>파스텔 하늘 / 핑크</span></div>' +
+          '<div class="seg"><button class="' + (state.theme === "sky" ? "on" : "") + '" data-act="theme" data-theme="sky">🌤️ 하늘</button>' +
+          '<button class="' + (state.theme === "pink" ? "on" : "") + '" data-act="theme" data-theme="pink">🌸 핑크</button></div></div>' +
+        '<div class="row"><div class="rlabel"><b>해석 보기</b><span>대화의 한국어 해석 · 발음 팁</span></div>' +
+          '<button class="switch ' + (state.showKo ? "on" : "") + '" data-act="tok" aria-label="해석 보기 전환" aria-pressed="' + (state.showKo ? "true" : "false") + '"></button></div>' +
+        '<div class="row"><div class="rlabel"><b>말하기 속도</b><span>천천히 0.75x / 보통 1.0x</span></div>' +
+          '<div class="seg"><button class="' + (state.speed !== 1 ? "on" : "") + '" data-act="speed" data-rate="0.75">0.75x</button>' +
+          '<button class="' + (state.speed === 1 ? "on" : "") + '" data-act="speed" data-rate="1">1.0x</button></div></div>' +
+        '<div class="row" style="display:block"><div class="rlabel"><b>내 기록</b><span>이 기기에만 저장돼요 · JSON으로 백업/복원</span></div>' +
+          '<div class="data-btns">' +
+            '<button class="btn soft sm" data-act="backup">⬇️ 백업</button>' +
+            '<button class="btn ghost sm" data-act="restore">⬆️ 복원</button>' +
+            '<button class="btn ghost sm" data-act="reset">' + (resetArmed ? "정말 지울까요?" : "초기화") + "</button>" +
+          "</div>" +
+        "</div>" +
+        '<p class="note">🔒 인터넷 없이도 작동해요 · 대화·패턴·음성 자료가 모두 이 파일 안에 들어 있어요' +
+          (storeBroken || state._noStore ? " · 이 브라우저에서는 기록 저장이 제한돼요(비공개 모드 등)" : "") + "</p>" +
+      "</div>";
+  }
+
+  /* ---------------- 롤플레이 목록 ---------------- */
+  function renderScenarios() {
+    const v = $("#view-scenarios");
+    v.innerHTML =
+      '<div class="page-head"><span class="pill">롤플레이</span><h2>실전 대화 ' + SCENARIOS.length + "가지</h2>" +
+      "<p>여행·일상에서 가장 자주 만나는 상황이에요. 듣고 → 따라 말하고 → 끝까지 이어가면 그 상황이 익숙해져요.</p></div>" +
+      '<div style="height:14px"></div>' +
+      SCENARIOS.map((s) =>
+        '<button class="card sc" data-act="start" data-id="' + s.id + '">' +
+          '<span class="emo">' + s.emoji + "</span>" +
+          '<span class="sc-body"><b>' + esc(s.title) + '</b><span class="s-sub">' + esc(s.sub) + "</span>" +
+            '<span class="tmeta"><span class="tag">' + s.turns.length + '턴</span><span class="tag lv">' + esc(s.lvl) + "</span>" +
+            (state.done.indexOf(s.id) > -1 ? '<span class="tag done">완료 ✓</span>' : "") + "</span></span>" +
+          '<span class="go">›</span>' +
+        "</button>"
+      ).join("") +
+      '<p class="note">모든 대사와 음성 자료는 이 파일에 내장돼 있어요. 인터넷 없이도 들을 수 있어요.</p>';
+  }
+
+  /* ---------------- 만능 패턴 ---------------- */
+  function renderPatterns() {
+    const v = $("#view-patterns");
+    v.innerHTML =
+      '<div class="page-head"><span class="pill">만능 패턴</span><h2>단어만 바꿔 말하는 ' + PATTERNS.length + "개 뼈대</h2>" +
+      "<p>~ 자리에 단어를 탭하면 문장이 바뀌고 바로 발음이 나와요. 이 뼈대만 몸에 붙으면 여행이 편해져요.</p></div>" +
+      '<div style="height:14px"></div>' +
+      PATTERNS.map((pt) => {
+        const pick = typeof state.patPick[pt.id] === "number" ? state.patPick[pt.id] : 0;
+        const item = pt.ex[Math.min(pick, pt.ex.length - 1)] || pt.ex[0];
+        const sentence = pt.p.replace("~", item[0]);
+        const saved = isSaved(sentence);
+        return (
+          '<div class="card pat">' +
+            '<div class="p">' + esc(pt.p).replace("~", '<span class="tilde">~</span>') + "</div>" +
+            '<div class="ko">' + esc(pt.ko) + "</div>" +
+            '<div class="chips">' + pt.ex.map((e, i) =>
+              '<button class="chip ' + (i === pick ? "on" : "") + '" data-act="patPick" data-id="' + pt.id + '" data-i="' + i + '">' + esc(e[0]) + "</button>"
+            ).join("") + "</div>" +
+            '<div class="sent"><div class="s-en">' + esc(sentence) + '<span class="s-ko">' + esc(item[1]) + "</span></div>" +
+              '<button class="icon-btn" data-speak="' + esc(sentence) + '" aria-label="발음 듣기">🔊</button></div>' +
+            '<div class="pat-tip">💡 ' + esc(pt.tip) + "</div>" +
+            '<div class="pat-actions">' +
+              '<button class="mini ' + (saved ? "on" : "") + '" data-act="star" data-en="' + esc(sentence) + '" data-ko="' + esc(item[1]) + '" data-src="패턴">' + (saved ? "★ 저장됨" : "★ 저장") + "</button>" +
+              '<button class="mini" data-act="confuse" data-en="' + esc(sentence) + '" data-ko="' + esc(item[1]) + '">🤔 헷갈려요</button>' +
+              '<button class="mini" data-speak="' + esc(sentence) + '" data-rate="0.7">🐢 천천히</button>' +
+            "</div>" +
+          "</div>"
+        );
+      }).join("") +
+      '<p class="note">★ 저장한 문장은 복습함에서 다시 만나요.</p>';
+  }
+
+  /* ---------------- 연음 ---------------- */
+  function renderLinking() {
+    const v = $("#view-linking");
+    v.innerHTML =
+      '<div class="page-head"><span class="pill">연음 훈련</span><h2>원어민은 이렇게 말해요</h2>' +
+      "<p>철자와 실제 발음이 다른 표현들이에요. 느리게 한 번, 원어민 속도로 한 번 — 귀로 먼저 익히면 대화가 들려요.</p></div>" +
+      '<div style="height:12px"></div>' +
+      '<div class="card intro"><b>🎧 이렇게 들어 보세요</b><p>원어민 대화에서는 두세 단어가 한 덩어리로 뭉개져요. slow로 한 번, 원어민 속도로 한 번 들어보면 귀가 열려요.</p></div>' +
+      LINKING.map((l) =>
+        '<div class="card lk">' +
+          '<div class="lk-top"><span class="written">' + esc(l.w) + '</span><span class="arrow">→</span><span class="spoken">' + esc(l.s) + "</span>" +
+            '<span class="ko">' + esc(l.ko) + "</span></div>" +
+          '<div class="lk-ex">' + esc(l.ex) + "<small>뜻 · " + esc(l.ek) + "</small></div>" +
+          '<div class="lk-tip">💡 ' + esc(l.tip) + "</div>" +
+          '<div class="play-row">' +
+            '<button class="slow" data-speak="' + esc(l.ex) + '" data-rate="0.7">🐢 느리게</button>' +
+            '<button data-speak="' + esc(l.sp) + '" data-rate="1.05">⚡ 원어민처럼</button>' +
+          "</div>" +
+        "</div>"
+      ).join("");
+  }
+
+  /* ---------------- 복습함 ---------------- */
+  function renderReview() {
+    const active = state.review.filter((r) => r.level < 3);
+    const learned = state.review.filter((r) => r.level >= 3);
+    const v = $("#view-review");
+    let body = "";
+    if (!active.length) {
+      body =
+        '<div class="card rev-empty"><div class="big">🫧</div><h3>복습할 표현이 없어요</h3>' +
+        "<p>롤플레이에서 ★ 저장, 또는 🤔 헷갈려요를 누르면<br>여기로 모여요. 들으면서 뜻을 떠올려 보세요.</p>" +
+        '<button class="btn soft sm" data-act="go" data-view="scenarios" style="margin:0 auto">롤플레이 하러 가기</button></div>';
+    } else {
+      const it = active[0];
+      body =
+        '<div class="card rev-wrap">' +
+          '<div class="rev-meta"><span class="left">남은 표현 ' + active.length + '개</span><span class="muted">듣고 → 뜻 떠올리기</span></div>' +
+          '<div class="flash" data-act="revReveal">' +
+            '<div class="src">' + esc(it.src || "내 표현") + "</div>" +
+            '<div class="en">' + esc(it.en) + "</div>" +
+            '<button class="icon-btn" data-speak="' + esc(it.en) + '" aria-label="발음 듣기">🔊</button>' +
+            (revRevealed
+              ? '<div class="ko">' + esc(it.ko) + "</div>"
+              : '<div class="hide-ko">뜻이 떠오르나요? 카드를 눌러 확인해요</div>') +
+          "</div>" +
+          (revRevealed
+            ? '<div class="rev-btns"><button class="again" data-act="revAgain">다시 볼래요</button><button class="good" data-act="revGood">입에 붙었어요</button></div>'
+            : '<button class="btn soft" data-act="revReveal" style="margin-top:12px">뜻 보기</button>') +
+        "</div>";
+    }
+    const list = state.review.length
+      ? '<div class="sec-title"><span>저장한 표현 ' + state.review.length + "개</span></div>" +
+        '<div class="card pad">' +
+        state.review.slice().reverse().map((it, i) =>
+          '<div class="saved-item">' +
+            '<div class="txt"><b>' + esc(it.en) + "</b><span>" + esc(it.ko) + " · " + esc(it.src || "표현") + "</span></div>" +
+            '<div class="lvl">' + [0, 1, 2].map((n) => '<i class="' + (it.level > n ? "on" : "") + '"></i>').join("") + "</div>" +
+            '<button class="del" data-act="del" data-en="' + esc(it.en) + '" aria-label="삭제">✕</button>' +
+          "</div>"
+        ).join("") +
+        "</div>"
+      : "";
+    v.innerHTML =
+      '<div class="page-head"><span class="pill">복습함</span><h2>내 회화 복습함</h2>' +
+      "<p>★ 저장하거나 🤔 헷갈려요로 표시한 표현을, 듣고 → 뜻을 떠올리며 다시 익혀요.</p></div>" +
+      '<div style="height:12px"></div>' +
+      '<div class="tiles" style="margin-bottom:14px">' +
+        '<div class="tile"><span class="ti">🔁</span><b>' + active.length + "</b><span>복습 대기</span></div>" +
+        '<div class="tile"><span class="ti">✅</span><b>' + learned.length + "</b><span>입에 붙음</span></div>" +
+        '<div class="tile"><span class="ti">📚</span><b>' + state.review.length + "</b><span>저장한 표현</span></div>" +
+      "</div>" + body + list;
+  }
+
+  /* ---------------- 대화 ---------------- */
+  let dl = null;
+
+  function curScenario() { return SCENARIOS.filter((s) => s.id === dl.sid)[0]; }
+  function meKoOf(t) { return (t.me.c && t.me.c[0] && t.me.c[0][1]) ? t.me.c[0][1] : t.me.ko; }
+  function curTurn() { return curScenario().turns[dl.turn]; }
+
+  function buildInit() {
+    const t = curTurn();
+    dl.target = t.me.en.split(/\s+/);
+    const extra = (t.me.d || []).slice(0, 3);
+    dl.slots = [];
+    dl.pool = shuffle(dl.target.map((w, i) => ({ w: w, k: "t" + i })).concat(extra.map((w, i) => ({ w: w, k: "d" + i }))));
+    dl.buildBad = false;
+  }
+
+  function startScenario(id) {
+    const s = SCENARIOS.filter((x) => x.id === id)[0];
+    if (!s) return;
+    dl = { sid: id, turn: 0, answered: false, counted: false, finished: false, mode: "choice", picked: null, mic: null, micOk: null, timer: null, token: 0, slots: [], pool: [], target: [], buildBad: false, log: [], orders: [] };
+    dl.orders = s.turns.map((t) => shuffle(t.me.c.map((_, k) => k)));
+    buildInit();
+    const t = curTurn();
+    dl.log.push({ who: "npc", en: t.npc.en, ko: t.npc.ko, tip: t.npc.tip });
+    document.body.classList.add("in-dlg");
+    const box = $("#view-dialogue");
+    box.hidden = false;
+    state.lastPlay = id;
+    save();
+    renderDialogue();
+    setTimeout(() => { if (dl && dl.sid === id) speak(t.npc.en); }, 450);
+  }
+
+  function closeDialogue() {
+    if (!dl) return;
+    dl.token++;
+    if (dl._rec) { try { dl._rec.stop(); } catch (e) {} dl._rec = null; }
+    if (TTS_OK) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    dl = null;
+    $("#view-dialogue").hidden = true;
+    document.body.classList.remove("in-dlg");
+  }
+
+  function showKoFor(m) { return m.koOpen === undefined ? !!state.showKo : !!m.koOpen; }
+
+  function chatHtml() {
+    const s = curScenario();
+    return dl.log.map((m, i) => {
+      if (m.who === "npc") {
+        const show = showKoFor(m);
+        return (
+          '<div class="msg npc">' +
+            '<div class="avatar">🧑</div>' +
+            '<div class="bubble">' +
+              '<div class="npc-name">' + esc(SPEAKER[s.id] || "상대방") + "</div>" +
+              '<div class="b-en">' + esc(m.en) + "</div>" +
+              (show ? '<div class="b-ko">' + esc(m.ko) + "</div>" : "") +
+              '<div class="b-tools">' +
+                '<button class="mini" data-speak="' + esc(m.en) + '">🔊 다시 듣기</button>' +
+                '<button class="mini ' + (show ? "on" : "") + '" data-act="koToggle" data-i="' + i + '">해석</button>' +
+              "</div>" +
+              (show && m.tip ? '<div class="b-tip">💡 ' + esc(m.tip) + "</div>" : "") +
+            "</div>" +
+          "</div>"
+        );
+      }
+      return (
+        '<div class="msg me">' +
+          '<div class="avatar">🙂</div>' +
+          '<div class="bubble">' +
+            '<div class="b-en">' + esc(m.en) + "</div>" +
+            '<div class="b-ko">' + esc(m.ko) + "</div>" +
+            '<div class="b-tools"><button class="mini" data-speak="' + esc(m.en) + '">🔊 발음 듣기</button></div>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function micHtml() {
+    const m = dl.mic;
+    if (!m) return "";
+    if (m.state === "listening") return '<div class="mic-result">🎧 듣고 있어요… 영어로 또박또박 말해 보세요.</div>';
+    if (m.state === "error") return '<div class="mic-result bad">' + esc(m.msg || "마이크를 쓸 수 없어요") + '<br><b>직접 말해보기</b> 버튼으로 이어서 연습할 수 있어요.</div>';
+    const pct = Math.round((m.score || 0) * 100);
+    return '<div class="mic-result ' + (pct >= 60 ? "ok" : "bad") + '"><b>들린 문장</b> “' + esc(m.transcript || "") + '”<br>일치율 ' + pct + "% · " + (pct >= 60 ? "좋아요!" : "조금만 더 — 모범 발음을 듣고 다시 해봐요.") + "</div>";
+  }
+
+  function feedbackHtml(t) {
+    const saved = isSaved(t.me.en);
+    const s = curScenario();
+    const last = dl.turn >= s.turns.length - 1;
+    return (
+      '<div class="feedback">' +
+        '<div class="fb-title">👍 좋아요! 이렇게 말하면 자연스러워요</div>' +
+        '<div class="fb-en"><span>' + esc(t.me.en) + '</span><button class="icon-btn ghost" data-speak="' + esc(t.me.en) + '" aria-label="모범 발음">🔊</button></div>' +
+        '<div class="fb-ko">' + esc(meKoOf(t)) + "</div>" +
+        (t.me.tip ? '<div class="fb-tip">💡 ' + esc(t.me.tip) + "</div>" : "") +
+        (dl.micOk != null ? '<div class="fb-ko">🎤 일치율 ' + dl.micOk + "%로 말했어요</div>" : "") +
+        '<div class="fb-actions">' +
+          '<button class="mini ' + (saved ? "on" : "") + '" data-act="star" data-en="' + esc(t.me.en) + '" data-ko="' + esc(meKoOf(t)) + '" data-src="롤플레이">' + (saved ? "★ 저장됨" : "★ 저장") + "</button>" +
+          '<button class="mini" data-act="confuse" data-en="' + esc(t.me.en) + '" data-ko="' + esc(meKoOf(t)) + '">🤔 헷갈려요</button>' +
+        "</div>" +
+        '<button class="btn" data-act="next">' + (last ? "대화 마무리 🎉" : "다음 대사 →") + "</button>" +
+      "</div>"
+    );
+  }
+
+  function doneHtml() {
+    const s = curScenario();
+    return (
+      '<div class="done-card">' +
+        '<div class="big">🎉</div>' +
+        "<h3>대화 완주!</h3>" +
+        "<p>" + esc(s.title) + " — " + s.turns.length + "턴을 끝까지 이어갔어요.<br>이제 이 상황은 영어로 겁나지 않아요.</p>" +
+        '<div class="done-stats">' +
+          "<div><b>" + s.turns.length + "</b><span>이번에 말한 문장</span></div>" +
+          "<div><b>" + state.done.length + "</b><span>완료한 대화</span></div>" +
+          "<div><b>" + state.review.length + "</b><span>저장한 표현</span></div>" +
+        "</div>" +
+        '<div class="row-btns">' +
+          '<button class="btn ghost" data-act="again">다시 하기</button>' +
+          '<button class="btn" data-act="go" data-view="scenarios">다른 대화</button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function timerHtml() {
+    return (
+      '<div class="timer-big"><div class="num">' + esc(dl.timer.num) + '</div><div class="lbl">' + esc(dl.timer.label) + "</div></div>" +
+      '<p class="mic-note" style="text-align:center">입 밖으로 크게 말해 보세요. 끝나면 모범 발음을 들려드려요.</p>' +
+      '<button class="btn ghost" data-act="cancelTimer" style="margin-top:6px">그만하기</button>'
+    );
+  }
+
+  function myTurnHtml() {
+    const s = curScenario();
+    if (dl.finished) return doneHtml();
+    const t = curTurn();
+    if (dl.timer) return timerHtml();
+    if (dl.answered) return feedbackHtml(t);
+
+    let body = "";
+    if (dl.mode === "choice") {
+      const order = (dl.orders && dl.orders[dl.turn]) || t.me.c.map((_, k) => k);
+      body = order.map((i) => {
+        const o = t.me.c[i];
+        const picked = dl.picked === i;
+        const cls = picked ? (o[2] ? "correct" : "wrong") : "";
+        const note = picked && !o[2] && o[3] ? '<div class="opt-note">' + esc(o[3]) + "</div>" : "";
+        return '<button class="opt ' + cls + '" data-act="pick" data-i="' + i + '">' + esc(o[0]) + "</button>" + note;
+      }).join("");
+    } else {
+      body =
+        '<div class="slots ' + (dl.buildBad ? "bad" : "") + '">' +
+          (dl.slots.length
+            ? dl.slots.map((tk, i) => '<button class="tok in-slot" data-act="unsolt" data-i="' + i + '">' + esc(tk.w) + "</button>").join("")
+            : '<span class="ph">단어를 눌러 문장을 만들어 보세요</span>') +
+        "</div>" +
+        '<div class="pool">' + dl.pool.map((tk, i) => '<button class="tok" data-act="solt" data-i="' + i + '">' + esc(tk.w) + "</button>").join("") + "</div>" +
+        '<div class="build-tools"><button class="linkbtn" data-act="clear">다시 놓기</button>' +
+          '<button class="linkbtn" data-act="reveal">정답 보기</button>' +
+          '<span class="muted" style="margin-left:auto">' + dl.slots.length + "/" + dl.target.length + " 단어 · 오답 단어도 섞여 있어요</span></div>";
+    }
+
+    return (
+      '<div class="mt-head"><b>🗣️ 내 차례 <span class="muted" style="font-weight:600">' + (dl.turn + 1) + "/" + s.turns.length + "</span></b>" +
+        '<span class="hint">' + (dl.mode === "choice" ? "자연스러운 답을 골라요" : "단어를 순서대로 놓아요") + "</span></div>" +
+      '<div class="prompt">' + esc(t.me.ko) + "</div>" +
+      '<div class="seg">' +
+        '<button class="' + (dl.mode === "choice" ? "on" : "") + '" data-act="mode" data-mode="choice">답변 고르기</button>' +
+        '<button class="' + (dl.mode === "build" ? "on" : "") + '" data-act="mode" data-mode="build">블록으로 만들기</button>' +
+      "</div>" +
+      body +
+      '<div class="microw" style="margin-top:10px">' +
+        '<button class="micbtn ' + (dl.mic && dl.mic.state === "listening" ? "listening" : "") + '" data-act="mic">🎤 ' + (dl.mic && dl.mic.state === "listening" ? "듣고 있어요…" : "따라 말하기") + "</button>" +
+        '<button class="timerbtn" data-act="timer">⏱<br>직접 말해보기</button>' +
+      "</div>" +
+      micHtml()
+    );
+  }
+
+  function renderDialogue() {
+    const s = curScenario();
+    const total = s.turns.length;
+    const step = dl.finished ? total : dl.turn;
+    const box = $("#view-dialogue");
+    box.innerHTML =
+      '<div class="dlg-top">' +
+        '<button class="icon-btn ghost" data-act="dlg-exit" aria-label="나가기">←</button>' +
+        '<div class="dlg-title"><b>' + s.emoji + " " + esc(s.title) + "</b><span>" + (dl.finished ? "완료" : (dl.turn + 1) + " / " + total + " 턴") + "</span></div>" +
+        '<button class="speed-btn" data-act="dlg-speed">' + (state.speed === 1 ? "1.0x" : "0.75x") + "</button>" +
+      "</div>" +
+      '<div class="dots">' + s.turns.map((_, i) => '<span class="dot ' + (i < step ? "done" : "") + (i === step && !dl.finished ? " now" : "") + '"></span>').join("") + "</div>" +
+      '<div class="chat" id="chat">' + chatHtml() + "</div>" +
+      '<div class="myturn" id="myturn">' + myTurnHtml() + "</div>";
+    scrollChat();
+  }
+
+  function renderMyTurn() {
+    const mt = $("#myturn");
+    if (!mt || !dl) return;
+    mt.innerHTML = myTurnHtml();
+  }
+
+  function scrollChat() {
+    const c = $("#chat");
+    if (c) c.scrollTop = c.scrollHeight;
+  }
+
+  function answerTurn(kind, count) {
+    const t = curTurn();
+    if (dl.answered) return;
+    dl.answered = true;
+    dl.timer = null;
+    if (count !== false && !dl.counted) { dl.counted = true; state.spoken++; save(); }
+    if (kind === "mic" && dl.mic) dl.micOk = Math.round((dl.mic.score || 0) * 100);
+    if (dl._rec) { try { dl._rec.stop(); } catch (e) {} dl._rec = null; }
+    dl.log.push({ who: "me", en: t.me.en, ko: meKoOf(t) });
+    renderDialogue();
+    setTimeout(() => speak(t.me.en, state.speed), 280);
+  }
+
+  function nextTurn() {
+    const s = curScenario();
+    if (dl.turn < s.turns.length - 1) {
+      dl.turn++;
+      dl.answered = false;
+      dl.counted = false;
+      dl.picked = null;
+      dl.mic = null;
+      dl.micOk = null;
+      dl.timer = null;
+      buildInit();
+      const t = curTurn();
+      dl.log.push({ who: "npc", en: t.npc.en, ko: t.npc.ko, tip: t.npc.tip });
+      renderDialogue();
+      setTimeout(() => speak(t.npc.en, state.speed), 380);
+    } else {
+      dl.finished = true;
+      if (state.done.indexOf(s.id) === -1) state.done.push(s.id);
+      save();
+      renderDialogue();
+      updateBadge();
+    }
+  }
+
+  function pickOption(i) {
+    const t = curTurn();
+    const o = t.me.c[i];
+    if (!o) return;
+    dl.picked = i;
+    if (o[2]) answerTurn("choice");
+    else { dl.mic = null; renderMyTurn(); }
+  }
+
+  function moveSlot(i) {
+    if (i < 0 || i >= dl.pool.length) return;
+    dl.slots.push(dl.pool.splice(i, 1)[0]);
+    afterBuild();
+  }
+  function moveBack(i) {
+    if (i < 0 || i >= dl.slots.length) return;
+    dl.pool.push(dl.slots.splice(i, 1)[0]);
+    dl.buildBad = false;
+    renderMyTurn();
+  }
+  function afterBuild() {
+    dl.buildBad = false;
+    if (dl.slots.length === dl.target.length) {
+      const made = dl.slots.map((x) => x.w).join(" ");
+      if (made === dl.target.join(" ")) { answerTurn("build"); return; }
+      dl.buildBad = true;
+    }
+    renderMyTurn();
+  }
+  function revealAnswer() {
+    dl.slots = dl.target.map((w, i) => ({ w: w, k: "t" + i }));
+    dl.pool = [];
+    dl.buildBad = false;
+    answerTurn("reveal", false);
+  }
+
+  function startMic() {
+    const t = curTurn();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast("이 브라우저는 음성 인식을 지원하지 않아요 · 직접 말해보기로 연습해요"); runTimer(); return; }
+    let rec;
+    try { rec = new SR(); } catch (e) { toast("마이크를 열 수 없어요 · 직접 말해보기로 연습해요"); runTimer(); return; }
+    dl.mic = { state: "listening", transcript: "", score: 0 };
+    renderMyTurn();
+    rec.lang = "en-US";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+    rec.onresult = function (ev) {
+      let txt = "";
+      for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript + " ";
+      const score = similarity(txt, t.me.en);
+      dl.mic = { state: "heard", transcript: txt.trim(), score: score };
+      if (score >= 0.6) { answerTurn("mic"); }
+      else { renderMyTurn(); }
+      try { rec.stop(); } catch (e) {}
+    };
+    rec.onerror = function (ev) {
+      const code = (ev && ev.error) || "";
+      const msg = code === "not-allowed" || code === "service-not-allowed"
+        ? "마이크 권한이 꺼져 있어요"
+        : code === "no-speech"
+          ? "소리가 잘 안 들렸어요"
+          : "지금은 음성 인식을 쓸 수 없어요";
+      dl.mic = { state: "error", msg: msg + " (" + (code || "error") + ")" };
+      renderMyTurn();
+    };
+    rec.onend = function () {
+      if (dl && dl.mic && dl.mic.state === "listening") {
+        dl.mic = { state: "error", msg: "아무 말도 들리지 않았어요" };
+        renderMyTurn();
+      }
+      dl._rec = null;
+    };
+    dl._rec = rec;
+    try { rec.start(); } catch (e) { dl.mic = { state: "error", msg: "마이크를 시작할 수 없어요" }; renderMyTurn(); }
+  }
+
+  function runTimer() {
+    if (!dl || dl.answered) return;
+    const token = ++dl.token;
+    let phase = 3;
+    dl.timer = { num: String(phase), label: "준비하세요" };
+    renderMyTurn();
+    const step = function () {
+      if (!dl || dl.token !== token || dl.answered) return;
+      phase--;
+      if (phase > 0) {
+        dl.timer = { num: String(phase), label: "준비하세요" };
+        renderMyTurn(); setTimeout(step, 900);
+      } else if (phase === 0) {
+        dl.timer = { num: "말해보세요!", label: "5초 동안 크게" };
+        renderMyTurn(); setTimeout(step, 1000);
+      } else if (phase >= -5) {
+        dl.timer = { num: String(6 + phase), label: "말해보세요!" };
+        renderMyTurn(); setTimeout(step, 1000);
+      } else {
+        dl.timer = null;
+        answerTurn("timer");
+      }
+    };
+    setTimeout(step, 900);
+  }
+
+  /* ---------------- 백업 / 복원 ---------------- */
+  function exportJSON() {
+    const payload = { app: "malmun", title: "말문 트이기 백업", version: 1, exportedAt: new Date().toISOString(), data: { theme: state.theme, showKo: state.showKo, speed: state.speed, review: state.review, done: state.done, spoken: state.spoken, patPick: state.patPick, lastPlay: state.lastPlay } };
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const d = new Date();
+      const pad = (n) => (n < 10 ? "0" + n : "" + n);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "말문트이기_백업_" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      toast("백업 파일을 저장했어요");
+    } catch (e) { toast("백업 파일을 만들 수 없어요"); }
+  }
+
+  function importJSON(file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const obj = JSON.parse(String(reader.result));
+        const d = obj && obj.data ? obj.data : obj;
+        if (!d || typeof d !== "object") throw new Error("bad");
+        if (!Array.isArray(d.review)) throw new Error("bad");
+        state.review = d.review.filter((r) => r && r.en).map((r) => ({ en: String(r.en), ko: String(r.ko || ""), src: String(r.src || "표현"), level: Number(r.level) || 0, added: r.added || Date.now() }));
+        state.done = Array.isArray(d.done) ? d.done.filter((x) => typeof x === "string") : [];
+        state.spoken = Number(d.spoken) || 0;
+        if (d.theme === "pink" || d.theme === "sky") state.theme = d.theme;
+        if (typeof d.showKo === "boolean") state.showKo = d.showKo;
+        if (typeof d.speed === "number") state.speed = d.speed;
+        if (d.patPick && typeof d.patPick === "object") state.patPick = d.patPick;
+        state.lastPlay = d.lastPlay || null;
+        save(); applyTheme(); go("home"); updateBadge();
+        toast("백업을 복원했어요 · " + state.review.length + "개 표현");
+      } catch (e) { toast("백업 파일을 읽을 수 없어요"); }
+    };
+    reader.onerror = function () { toast("파일을 읽을 수 없어요"); };
+    reader.readAsText(file);
+  }
+
+  /* ---------------- 네비게이션 ---------------- */
+  const RENDERERS = { home: renderHome, scenarios: renderScenarios, patterns: renderPatterns, linking: renderLinking, review: renderReview };
+
+  function go(view) {
+    state.view = view;
+    if (document.body.classList.contains("in-dlg")) closeDialogue();
+    $$(".view").forEach((el) => el.classList.toggle("on", el.id === "view-" + view));
+    $$(".tab").forEach((t) => t.classList.toggle("on", t.getAttribute("data-nav") === view));
+    const main = $("#main");
+    if (main) main.scrollTop = 0;
+    if (RENDERERS[view]) RENDERERS[view]();
+    updateBadge();
+  }
+
+  /* ---------------- 전역 클릭 처리 ---------------- */
+  document.addEventListener("click", function (e) {
+    const target = e.target;
+    if (!target || !target.closest) return;
+
+    const sp = target.closest("[data-speak]");
+    if (sp) {
+      const rate = parseFloat(sp.getAttribute("data-rate") || "");
+      speak(sp.getAttribute("data-speak"), rate || state.speed);
+      return;
+    }
+
+    const el = target.closest("[data-act]");
+    if (!el) return;
+    const act = el.getAttribute("data-act");
+
+    switch (act) {
+      case "nav": {
+        const v = el.getAttribute("data-nav");
+        if (v) go(v);
+        break;
+      }
+      case "go": {
+        const v = el.getAttribute("data-view");
+        if (v) go(v);
+        break;
+      }
+      case "start":
+        startScenario(el.getAttribute("data-id"));
+        break;
+      case "dlg-exit":
+        closeDialogue();
+        go("scenarios");
+        break;
+      case "dlg-speed":
+        state.speed = state.speed === 1 ? 0.75 : 1;
+        save();
+        el.textContent = state.speed === 1 ? "1.0x" : "0.75x";
+        toast(state.speed === 1 ? "보통 속도로 들려요" : "천천히 들려요 (0.75x)");
+        break;
+      case "theme":
+        state.theme = el.getAttribute("data-theme") || "sky";
+        save(); applyTheme(); renderHome();
+        break;
+      case "tok":
+        state.showKo = !state.showKo;
+        save();
+        if (dl) renderDialogue(); else if (state.view === "home") renderHome();
+        break;
+      case "speed":
+        state.speed = parseFloat(el.getAttribute("data-rate")) || 1;
+        save(); renderHome();
+        toast(state.speed === 1 ? "말하기 속도 1.0x" : "말하기 속도 0.75x");
+        break;
+      case "backup":
+        exportJSON();
+        break;
+      case "restore": {
+        const inp = $("#restoreInput");
+        if (inp) { inp.value = ""; inp.click(); }
+        break;
+      }
+      case "reset":
+        if (!resetArmed) {
+          resetArmed = true;
+          el.textContent = "정말 지울까요?";
+          toast("한 번 더 누르면 기록이 지워져요");
+          setTimeout(() => { resetArmed = false; const h = document.querySelector('[data-act="reset"]'); if (h) h.textContent = "초기화"; }, 4000);
+        } else {
+          resetArmed = false;
+          state = freshState();
+          try { localStorage.removeItem(KEY); } catch (err) {}
+          save(); applyTheme(); revRevealed = false; go("home");
+          toast("기록을 초기화했어요");
+        }
+        break;
+      case "star": {
+        addReview({ en: el.getAttribute("data-en"), ko: el.getAttribute("data-ko"), src: el.getAttribute("data-src") || "롤플레이" });
+        if (dl) renderMyTurn(); else if (state.view === "patterns") renderPatterns();
+        updateBadge();
+        break;
+      }
+      case "confuse": {
+        addReview({ en: el.getAttribute("data-en"), ko: el.getAttribute("data-ko"), src: "헷갈림" });
+        if (dl) renderMyTurn(); else if (state.view === "patterns") renderPatterns();
+        updateBadge();
+        break;
+      }
+      case "pick":
+        pickOption(parseInt(el.getAttribute("data-i"), 10));
+        break;
+      case "mode":
+        dl.mode = el.getAttribute("data-mode");
+        dl.picked = null;
+        dl.mic = null;
+        renderMyTurn();
+        break;
+      case "solt":
+        moveSlot(parseInt(el.getAttribute("data-i"), 10));
+        break;
+      case "unsolt":
+        moveBack(parseInt(el.getAttribute("data-i"), 10));
+        break;
+      case "clear":
+        if (dl) { buildInit(); renderMyTurn(); }
+        break;
+      case "reveal":
+        revealAnswer();
+        break;
+      case "mic":
+        startMic();
+        break;
+      case "timer":
+        runTimer();
+        break;
+      case "cancelTimer":
+        if (dl) { dl.token++; dl.timer = null; renderMyTurn(); }
+        break;
+      case "next":
+        nextTurn();
+        break;
+      case "again": {
+        const id = dl.sid;
+        closeDialogue();
+        startScenario(id);
+        break;
+      }
+      case "koToggle": {
+        const i = parseInt(el.getAttribute("data-i"), 10);
+        if (dl && dl.log[i]) { dl.log[i].koOpen = !showKoFor(dl.log[i]); renderDialogue(); }
+        break;
+      }
+      case "patPick": {
+        const id = el.getAttribute("data-id");
+        const i = parseInt(el.getAttribute("data-i"), 10);
+        state.patPick[id] = i;
+        save();
+        renderPatterns();
+        const pt = PATTERNS.filter((p) => p.id === id)[0];
+        if (pt && pt.ex[i]) speak(pt.p.replace("~", pt.ex[i][0]), state.speed);
+        const pickEl = document.querySelector('[data-act="patPick"][data-id="' + id + '"][data-i="' + i + '"]');
+        if (pickEl && pickEl.scrollIntoView) pickEl.scrollIntoView({ block: "nearest" });
+        break;
+      }
+      case "revReveal":
+        revRevealed = true;
+        renderReview();
+        break;
+      case "revAgain": {
+        const it = state.review.filter((r) => r.level < 3)[0];
+        if (it) {
+          it.level = Math.max(0, (it.level || 0) - 1);
+          const idx = state.review.indexOf(it);
+          state.review.splice(idx, 1);
+          state.review.push(it);
+          save();
+        }
+        revRevealed = false;
+        renderReview(); updateBadge();
+        break;
+      }
+      case "revGood": {
+        const it = state.review.filter((r) => r.level < 3)[0];
+        if (it) {
+          it.level = (it.level || 0) + 1;
+          const idx = state.review.indexOf(it);
+          state.review.splice(idx, 1);
+          state.review.push(it);
+          save();
+          toast(it.level >= 3 ? "입에 붙었어요! 🎉" : "좋아요 · " + it.level + "/3");
+        }
+        revRevealed = false;
+        renderReview(); updateBadge();
+        break;
+      }
+      case "del": {
+        const en = el.getAttribute("data-en");
+        state.review = state.review.filter((r) => r.en !== en);
+        save(); renderReview(); updateBadge();
+        toast("복습함에서 지웠어요");
+        break;
+      }
+      default:
+        break;
+    }
+  });
+
+  /* ---------------- 시작 ---------------- */
+  applyTheme();
+  go("home");
+
+  // iOS Safari: 첫 사용자 터치에서 음성 출력 잠금을 풀어 둔다
+  let ttsUnlocked = false;
+  function unlockTTS() {
+    if (ttsUnlocked || !TTS_OK) return;
+    ttsUnlocked = true;
+    try {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+      window.speechSynthesis.cancel();
+    } catch (e) {}
+    document.removeEventListener("pointerdown", unlockTTS);
+    document.removeEventListener("touchstart", unlockTTS);
+  }
+  document.addEventListener("pointerdown", unlockTTS);
+  document.addEventListener("touchstart", unlockTTS);
+
+  const themeBtn = $("#themeBtn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      state.theme = state.theme === "sky" ? "pink" : "sky";
+      save(); applyTheme();
+      if (state.view === "home") renderHome();
+    });
+  }
+  const restoreInput = $("#restoreInput");
+  if (restoreInput) {
+    restoreInput.addEventListener("change", function () {
+      if (restoreInput.files && restoreInput.files[0]) importJSON(restoreInput.files[0]);
+    });
+  }
+  window.addEventListener("pagehide", function () { if (TTS_OK) { try { window.speechSynthesis.cancel(); } catch (e) {} } });
+})();
+</script>
+</body>
+</html>
